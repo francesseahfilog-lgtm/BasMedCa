@@ -53,6 +53,74 @@
   ]
 }
   <style>
+/* Notification Animations */
+@keyframes slideUp {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 0 rgba(0, 119, 182, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(0, 119, 182, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 119, 182, 0); }
+}
+
+/* Floating Button Animation */
+#floatingInstallBtn {
+  animation: pulseGlow 2s infinite;
+}
+
+/* Media query adjustments for notifications */
+@media (max-width: 768px) {
+  #androidInstallNotification > div,
+  #iosInstallNotification > div {
+    bottom: 60px;
+    max-width: 95%;
+  }
+  
+  #floatingInstallBtn {
+    bottom: 70px;
+    right: 15px;
+    width: 56px;
+    height: 56px;
+  }
+  
+  #floatingInstallBtn:hover {
+    width: 120px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #androidInstallNotification > div,
+  #iosInstallNotification > div {
+    padding: 15px;
+  }
+  
+  #floatingInstallBtn {
+    bottom: 60px;
+    right: 10px;
+    width: 50px;
+    height: 50px;
+    font-size: 1.3rem;
+  }
+}
     /* Reset & base */
     * {
       margin: 0;
@@ -2108,48 +2176,484 @@ function initAlarms() {
       // ... other initialization code ...
       renderEmergencyContacts();
     });
-// ===========================
-// PWA Service Worker Registration
-// ===========================
+// ========== PWA Installation System ==========
+let deferredPrompt;
+let isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+let isStandalone = window.matchMedia('(display-mode: standalone)').matches || 
+                   window.navigator.standalone || 
+                   document.referrer.includes('android-app://');
+let installPromptShown = false;
 
-// Check if we're on GitHub Pages
-const isGitHubPages = window.location.hostname.includes('github.io');
-
-// Register Service Worker
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function() {
-    // Use correct path for GitHub Pages
-    const swPath = isGitHubPages ? '/BasMedCa/service-worker.js' : '/service-worker.js';
-    
-    navigator.serviceWorker.register(swPath, {
-      scope: isGitHubPages ? '/BasMedCa/' : '/'
-    })
-    .then(function(registration) {
-      console.log('ServiceWorker registration successful with scope: ', registration.scope);
-      
-      // Check if app is already installed
-      if (window.matchMedia('(display-mode: standalone)').matches) {
-        console.log('App is running in standalone mode');
-        document.body.classList.add('pwa-installed');
-      }
-    })
-    .catch(function(err) {
-      console.log('ServiceWorker registration failed: ', err);
-    });
-  });
+// Function to show platform-specific installation notification
+function showInstallNotification() {
+  if (isStandalone || installPromptShown) return;
+  
+  installPromptShown = true;
+  
+  // For Android/Windows/Desktop
+  if (!isIos) {
+    showAndroidInstallNotification();
+  } 
+  // For iOS
+  else {
+    // Wait a bit before showing iOS instructions
+    setTimeout(() => {
+      showIOSInstallNotification();
+    }, 3000);
+  }
 }
 
-// Auto-redirect if user visits wrong GitHub Pages URL
-if (isGitHubPages && !window.location.pathname.includes('/BasMedCa/')) {
-  const currentPath = window.location.pathname;
-  if (currentPath === '/' || currentPath === '/BasMedCa') {
-    window.location.href = '/BasMedCa/';
+// Android/Desktop installation notification
+function showAndroidInstallNotification() {
+  const notificationDiv = document.createElement('div');
+  notificationDiv.id = 'androidInstallNotification';
+  
+  notificationDiv.innerHTML = `
+    <div style="
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+      z-index: 10000;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      border: 3px solid #0077b6;
+      animation: slideUp 0.5s ease-out;
+    ">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 15px;">
+        <i class="fas fa-mobile-alt" style="font-size: 2rem; color: #0077b6;"></i>
+        <i class="fas fa-desktop" style="font-size: 2rem; color: #0077b6;"></i>
+      </div>
+      
+      <h3 style="color: #0077b6; margin-bottom: 10px;">
+        <i class="fas fa-download"></i> Install BasMedCa
+      </h3>
+      <p style="margin-bottom: 15px; color: #333; font-size: 1rem;">
+        Install for faster access, offline use, and notifications!
+        <span class="translation" style="display: block; margin-top: 5px;">
+          (I-install para iti napartak nga access, offline a panagusar, ken dagiti pakaammo!)
+        </span>
+      </p>
+      
+      <div style="display: flex; gap: 10px; justify-content: center;">
+        <button id="installNowBtn" style="
+          background: #0077b6;
+          color: white;
+          border: none;
+          padding: 12px 24px;
+          border-radius: 8px;
+          cursor: pointer;
+          font-weight: 600;
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+        ">
+          <i class="fas fa-download"></i> Install Now
+        </button>
+        
+        <button id="closeInstallBtn" style="
+          background: #90e0ef;
+          color: #0077b6;
+          border: none;
+          padding: 12px 24px;
+          border-radius: 8px;
+          cursor: pointer;
+          font-weight: 600;
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+        ">
+          <i class="fas fa-times"></i> Not Now
+        </button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.85rem; color: #666;">
+        <i class="fas fa-info-circle"></i> Works on Android, Windows, Mac, Linux
+        <span class="translation" style="display: block; margin-top: 3px;">
+          (Agtrabaho iti Android, Windows, Mac, Linux)
+        </span>
+      </div>
+    </div>
+    
+    <style>
+      @keyframes slideUp {
+        from {
+          transform: translateX(-50%) translateY(100px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(-50%) translateY(0);
+          opacity: 1;
+        }
+      }
+      
+      @keyframes pulse {
+        0% { box-shadow: 0 10px 40px rgba(0,119,182,0.25); }
+        50% { box-shadow: 0 10px 40px rgba(0,119,182,0.4); }
+        100% { box-shadow: 0 10px 40px rgba(0,119,182,0.25); }
+      }
+      
+      #androidInstallNotification > div {
+        animation: pulse 2s infinite;
+      }
+    </style>
+  `;
+  
+  document.body.appendChild(notificationDiv);
+  
+  // Install button handler
+  document.getElementById('installNowBtn').addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      
+      if (outcome === 'accepted') {
+        showInstallSuccessNotification();
+      }
+      
+      deferredPrompt = null;
+    }
+    notificationDiv.remove();
+  });
+  
+  // Close button handler
+  document.getElementById('closeInstallBtn').addEventListener('click', () => {
+    notificationDiv.remove();
+    // Store in localStorage to not show again for 7 days
+    localStorage.setItem('installPromptDismissed', Date.now());
+  });
+  
+  // Auto-remove after 30 seconds
+  setTimeout(() => {
+    if (document.getElementById('androidInstallNotification')) {
+      notificationDiv.remove();
+    }
+  }, 30000);
+}
+
+// iOS installation notification
+function showIOSInstallNotification() {
+  const notificationDiv = document.createElement('div');
+  notificationDiv.id = 'iosInstallNotification';
+  
+  notificationDiv.innerHTML = `
+    <div style="
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+      z-index: 10000;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      border: 3px solid #0077b6;
+      animation: slideUp 0.5s ease-out;
+    ">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 15px;">
+        <i class="fab fa-apple" style="font-size: 2rem; color: #0077b6;"></i>
+        <i class="fas fa-mobile-alt" style="font-size: 2rem; color: #0077b6;"></i>
+      </div>
+      
+      <h3 style="color: #0077b6; margin-bottom: 10px;">
+        <i class="fas fa-plus-square"></i> Add to Home Screen
+      </h3>
+      <p style="margin-bottom: 15px; color: #333; font-size: 1rem;">
+        For iPhone/iPad: Tap <i class="fas fa-share"></i> then "Add to Home Screen"
+        <span class="translation" style="display: block; margin-top: 5px;">
+          (Para iPhone/iPad: Tap <i class="fas fa-share"></i> ket "Add to Home Screen")
+        </span>
+      </p>
+      
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #f0f8ff; border-radius: 8px;">
+          <div style="background: #0077b6; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">1</div>
+          <span>Tap the <strong>Share</strong> button <i class="fas fa-share"></i></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #f0f8ff; border-radius: 8px;">
+          <div style="background: #0077b6; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">2</div>
+          <span>Scroll down and tap <strong>"Add to Home Screen"</strong></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px; background: #f0f8ff; border-radius: 8px;">
+          <div style="background: #0077b6; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">3</div>
+          <span>Tap <strong>"Add"</strong> in the top right corner</span>
+        </div>
+      </div>
+      
+      <button id="closeIosBtn" style="
+        background: #0077b6;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      ">
+        <i class="fas fa-check"></i> Got it!
+      </button>
+      
+      <div style="margin-top: 15px; font-size: 0.85rem; color: #666;">
+        <i class="fas fa-info-circle"></i> Works like a real app after installation
+        <span class="translation" style="display: block; margin-top: 3px;">
+          (Agtrabaho kasla real nga app kalpasan ti panag-install)
+        </span>
+      </div>
+    </div>
+    
+    <style>
+      @keyframes slideUp {
+        from {
+          transform: translateX(-50%) translateY(100px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(-50%) translateY(0);
+          opacity: 1;
+        }
+      }
+      
+      @keyframes pulse {
+        0% { box-shadow: 0 10px 40px rgba(0,119,182,0.25); }
+        50% { box-shadow: 0 10px 40px rgba(0,119,182,0.4); }
+        100% { box-shadow: 0 10px 40px rgba(0,119,182,0.25); }
+      }
+      
+      #iosInstallNotification > div {
+        animation: pulse 2s infinite;
+      }
+    </style>
+  `;
+  
+  document.body.appendChild(notificationDiv);
+  
+  // Close button handler
+  document.getElementById('closeIosBtn').addEventListener('click', () => {
+    notificationDiv.remove();
+    localStorage.setItem('iosInstallPromptDismissed', Date.now());
+  });
+  
+  // Auto-remove after 30 seconds
+  setTimeout(() => {
+    if (document.getElementById('iosInstallNotification')) {
+      notificationDiv.remove();
+    }
+  }, 30000);
+}
+
+// Success notification after installation
+function showInstallSuccessNotification() {
+  const successDiv = document.createElement('div');
+  successDiv.id = 'installSuccessNotification';
+  
+  successDiv.innerHTML = `
+    <div style="
+      position: fixed;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #d4edda;
+      color: #155724;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      z-index: 10000;
+      max-width: 350px;
+      width: 90%;
+      text-align: center;
+      border: 2px solid #c3e6cb;
+      animation: slideDown 0.5s ease-out;
+    ">
+      <div style="font-size: 3rem; margin-bottom: 10px;">
+        <i class="fas fa-check-circle" style="color: #28a745;"></i>
+      </div>
+      
+      <h3 style="color: #155724; margin-bottom: 10px;">
+        Installation Successful!
+      </h3>
+      <p style="margin-bottom: 5px;">
+        BasMedCa has been installed successfully!
+        <span class="translation" style="display: block; margin-top: 5px;">
+          (Nainayon ti BasMedCa!)
+        </span>
+      </p>
+      <p style="font-size: 0.9rem; margin-top: 10px;">
+        Look for it in your app drawer or home screen.
+        <span class="translation" style="display: block; margin-top: 3px;">
+          (Biroken iti app drawer wenno home screen.)
+        </span>
+      </p>
+    </div>
+    
+    <style>
+      @keyframes slideDown {
+        from {
+          transform: translateX(-50%) translateY(-100px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(-50%) translateY(0);
+          opacity: 1;
+        }
+      }
+    </style>
+  `;
+  
+  document.body.appendChild(successDiv);
+  
+  // Auto-remove after 5 seconds
+  setTimeout(() => {
+    if (document.getElementById('installSuccessNotification')) {
+      successDiv.remove();
+    }
+  }, 5000);
+}
+
+// Floating Install Button (persistent)
+function createFloatingInstallButton() {
+  if (isStandalone) return;
+  
+  const floatingBtn = document.createElement('button');
+  floatingBtn.id = 'floatingInstallBtn';
+  
+  floatingBtn.innerHTML = `
+    <i class="fas fa-download"></i>
+    <span style="display: none;" class="btn-text">Install</span>
+  `;
+  
+  floatingBtn.style.cssText = `
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    background: #0077b6;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,119,182,0.4);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+  `;
+  
+  floatingBtn.addEventListener('mouseenter', () => {
+    floatingBtn.style.width = '140px';
+    floatingBtn.style.borderRadius = '30px';
+    floatingBtn.querySelector('.btn-text').style.display = 'inline';
+    floatingBtn.querySelector('i').style.marginRight = '8px';
+  });
+  
+  floatingBtn.addEventListener('mouseleave', () => {
+    floatingBtn.style.width = '60px';
+    floatingBtn.style.borderRadius = '50%';
+    floatingBtn.querySelector('.btn-text').style.display = 'none';
+    floatingBtn.querySelector('i').style.marginRight = '0';
+  });
+  
+  floatingBtn.addEventListener('click', () => {
+    if (isIos) {
+      showIOSInstallNotification();
+    } else if (deferredPrompt) {
+      deferredPrompt.prompt();
+    } else {
+      showInstallNotification();
+    }
+  });
+  
+  document.body.appendChild(floatingBtn);
+}
+
+// Check if we should show installation prompt
+function shouldShowInstallPrompt() {
+  // Don't show if already installed
+  if (isStandalone) return false;
+  
+  // Check if dismissed recently
+  const dismissedTime = localStorage.getItem('installPromptDismissed');
+  if (dismissedTime) {
+    const daysSinceDismissed = (Date.now() - parseInt(dismissedTime)) / (1000 * 60 * 60 * 24);
+    // Show again after 7 days
+    if (daysSinceDismissed < 7) return false;
   }
+  
+  // Check for iOS dismissal
+  const iosDismissedTime = localStorage.getItem('iosInstallPromptDismissed');
+  if (isIos && iosDismissedTime) {
+    const daysSinceIOSDismissed = (Date.now() - parseInt(iosDismissedTime)) / (1000 * 60 * 60 * 24);
+    if (daysSinceIOSDismissed < 7) return false;
+  }
+  
+  return true;
+}
+
+// ========== Event Listeners ==========
+
+// Listen for beforeinstallprompt event (Android/Desktop)
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  
+  if (shouldShowInstallPrompt()) {
+    // Show notification after 3 seconds
+    setTimeout(() => {
+      showInstallNotification();
+    }, 3000);
+  }
+  
+  // Always create floating button
+  createFloatingInstallButton();
+});
+
+// For iOS, show prompt on first load
+window.addEventListener('load', () => {
+  if (isIos && shouldShowInstallPrompt() && !isStandalone) {
+    // Show iOS instructions after 5 seconds
+    setTimeout(() => {
+      showInstallNotification();
+    }, 5000);
+    createFloatingInstallButton();
+  }
+});
+
+// Detect when app is launched from home screen
+if (isStandalone) {
+  console.log('App launched from home screen');
+  
+  // Add special styling for standalone mode
+  const style = document.createElement('style');
+  style.textContent = `
+    /* Adjust padding for notch devices */
+    .page { padding-top: env(safe-area-inset-top, 80px); }
+    .emergency-contacts { padding-bottom: env(safe-area-inset-bottom, 12px); }
+  `;
+  document.head.appendChild(style);
 }
   </script>
 </body>
 
 </html>
+
 
 
 
