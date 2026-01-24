@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BasMedCa - Basic Medical Care</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f8f9fa 0%, #90e0ef 100%);
+      color: #2d3748;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    /* Navbar - Updated Design */
+    .navbar {
+      background-color: #0077b6;
+      color: white;
+      padding: 12px 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .navbar-brand {
+      color: white;
+      font-size: 1.6rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .navbar-logo {
+      height: 36px;
+      width: 36px;
+      object-fit: contain;
+    }
+    
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+    
+    .nav-link-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .nav-link-main {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-link-main:hover {
+      color: #caf0f8;
+    }
+    
+    .nav-translation {
+      font-style: italic;
+      font-size: 0.8rem;
+      color: #caf0f8;
+      margin-top: 2px;
+    }
+    
+    /* Pages */
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding-top: 80px;
+      padding-bottom: 60px;
+    }
+    
+    .page.active {
+      display: block;
+    }
+    
+    /* Hero Page - Cleaner Design */
+    .hero-container {
+      text-align: center;
+      padding: 40px 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .hero-title {
+      font-size: 3.5rem;
+      color: #0077b6;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+      color: #023e8a;
+    }
+    
+    .mission-vision-container {
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      padding: 25px;
+      margin: 30px auto;
+      max-width: 700px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    
+    .mission-vision {
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      line-height: 1.5;
+      color: #023e8a;
+    }
+    
+    .disclaimer {
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 30px auto;
+      max-width: 800px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      font-size: 0.95rem;
+      color: #023e8a;
+      text-align: left;
+    }
+    
+    /* Buttons - Cleaner Design */
+    .btn-primary,
+    .btn-secondary,
+    .btn-exit {
+      padding: 14px 28px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 160px;
+    }
+    
+    .btn-primary {
+      background-color: #0077b6;
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: #0096c7;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 119, 182, 0.3);
+    }
+    
+    .btn-secondary {
+      background-color: #90e0ef;
+      color: #0077b6;
+      margin-top: 20px;
+    }
+    
+    .btn-secondary:hover {
+      background-color: #caf0f8;
+      transform: translateY(-2px);
+    }
+    
+    /* Updated Exit Button - Not Red */
+    .btn-exit {
+      position: relative;
+      background-color: #0077b6;
+      color: white;
+      padding: 12px 20px;
+      font-size: 1rem;
+      margin-bottom: 25px;
+      width: auto;
+      min-width: 140px;
+    }
+    
+    .btn-exit:hover {
+      background-color: #0096c7;
+      transform: translateY(-2px);
+    }
+    
+    /* Dashboard */
+    .dashboard-container {
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .dashboard-title {
+      font-size: 2.2rem;
+      color: #0077b6;
+      margin-bottom: 15px;
+    }
+    
+    .welcome-text {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      color: #023e8a;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .feature-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .feature-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .feature-card i {
+      font-size: 3.2rem;
+      color: #4caf50;
+      margin-bottom: 20px;
+    }
+    
+    .feature-card h3 {
+      font-size: 1.4rem;
+      color: #0077b6;
+      margin-bottom: 10px;
+    }
+    
+    .card-translation {
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #023e8a;
+      margin-top: 5px;
+    }
+    
+    /* Feature Detail Page */
+    .feature-detail-container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    
+    .feature-detail-heading {
+      color: #0077b6;
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+    
+    .feature-detail-translation {
+      text-align: center;
+      color: #023e8a;
+      font-style: italic;
+      margin-bottom: 30px;
+      font-size: 1rem;
+    }
+    
+    /* Feature Sections */
+    .feature-section {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    /* Search Box */
+    .search-wrapper {
+      margin-bottom: 25px;
+    }
+    
+    .search-box {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1rem;
+      border: 2px solid #90e0ef;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.3s ease;
+      background-color: #f8f9fa;
+    }
+    
+    .search-box:focus {
+      border-color: #0077b6;
+      box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.2);
+    }
+    
+    .search-translation {
+      text-align: left;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #023e8a;
+      padding-left: 5px;
+    }
+    
+    /* UPDATED: Medicine Alarms with Labels */
+    .alarm-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .form-label {
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #0077b6;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .label-translation {
+      font-style: italic;
+      font-size: 0.85rem;
+      color: #023e8a;
+      font-weight: normal;
+      margin-top: 2px;
+    }
+    
+    .alarm-input,
+    .alarm-select {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 1px solid #90e0ef;
+      font-size: 1rem;
+      width: 100%;
+      background-color: #f8f9fa;
+    }
+    
+    .alarm-btn-container {
+      display: flex;
+      align-items: flex-end;
+    }
+    
+    .alarm-btn {
+      background: #0077b6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 14px 20px;
+      transition: background-color 0.3s ease;
+      width: 100%;
+      font-weight: 600;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .alarm-btn:hover {
+      background: #0096c7;
+    }
+    
+    .alarm-list {
+      max-height: 350px;
+      overflow-y: auto;
+      border-top: 1px solid #90e0ef;
+      padding-top: 20px;
+      margin-top: 30px;
+    }
+    
+    .alarm-list-header {
+      font-size: 1.3rem;
+      color: #0077b6;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    
+    .alarm-list-header .translation {
+      display: block;
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+    
+    .alarm-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      border-bottom: 1px solid #e0f2f7;
+      background-color: #f0f8ff;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    
+    .alarm-details {
+      flex: 1;
+    }
+    
+    .alarm-time {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #0077b6;
+      margin-bottom: 5px;
+    }
+    
+    .alarm-medicine-info {
+      font-size: 1rem;
+      color: #023e8a;
+      margin-bottom: 3px;
+    }
+    
+    .alarm-frequency {
+      font-size: 0.9rem;
+      color: #666;
+      font-style: italic;
+    }
+    
+    .deleteAlarmBtn {
+      background: #e63946;
+      border: none;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 0.3s ease;
+      flex-shrink: 0;
+      margin-left: 15px;
+    }
+    
+    .deleteAlarmBtn:hover {
+      background: #d62828;
+    }
+    
+    .deleteAlarmBtn .translation {
+      display: none;
+    }
+    
+    /* Medicine Dictionary */
+    .medicine-list {
+      max-height: 450px;
+      overflow-y: auto;
+      border-top: 1px solid #90e0ef;
+      padding-top: 20px;
+    }
+    
+    .medicine-category {
+      margin-bottom: 20px;
+      border: 1px solid #90e0ef;
+      border-radius: 12px;
+      background-color: #f0f8ff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    }
+    
+    .category-header {
+      cursor: pointer;
+      padding: 18px 20px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #0077b6;
+      user-select: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .category-header:hover {
+      background-color: #e0f2f7;
+    }
+    
+    .category-content {
+      padding: 10px 20px 20px 20px;
+      display: block;
+    }
+    
+    .medicine-item {
+      padding: 15px 0;
+      border-bottom: 1px solid #e0f2f7;
+    }
+    
+    .medicine-item h4 {
+      margin-bottom: 8px;
+      color: #0077b6;
+      font-size: 1.2rem;
+    }
+    
+    .medicine-item p {
+      margin: 0;
+      font-size: 1rem;
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    .step-translation {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.95rem;
+      color: #666;
+      font-style: italic;
+    }
+    
+    /* Emergency Guide */
+    .emergency-list {
+      max-height: 500px;
+      overflow-y: auto;
+      border-top: 1px solid #90e0ef;
+      padding-top: 20px;
+    }
+    
+    .emergency-card {
+      border: 1px solid #90e0ef;
+      border-radius: 12px;
+      background-color: #f0f8ff;
+      margin-bottom: 18px;
+      padding: 18px 20px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      user-select: none;
+    }
+    
+    .emergency-card:hover {
+      background-color: #e0f2f7;
+    }
+    
+    .emergency-card h3 {
+      color: #0077b6;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.3rem;
+    }
+    
+    .emergency-steps {
+      margin-top: 15px;
+      padding-left: 20px;
+    }
+    
+    .emergency-steps ol {
+      list-style-position: inside;
+      padding-left: 0;
+    }
+    
+    .emergency-steps li {
+      margin-bottom: 15px;
+      color: #333;
+      font-size: 1rem;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-left: 10px;
+    }
+    
+    .step-text {
+      margin-bottom: 5px;
+    }
+    
+    .step-translation {
+      font-style: italic;
+      color: #666;
+      font-size: 0.95em;
+      margin-bottom: 8px;
+    }
+    
+    .step-image {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      margin-top: 10px;
+      align-self: center;
+    }
+    
+    /* About Page */
+    .about-container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .about-container h2 {
+      color: #0077b6;
+      margin-bottom: 25px;
+      font-size: 2rem;
+      text-align: center;
+    }
+    
+    .about-container h3 {
+      color: #0077b6;
+      margin: 25px 0 15px;
+      font-size: 1.5rem;
+    }
+    
+    .about-container p {
+      margin-bottom: 15px;
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    .developer-info {
+      background-color: #f0f8ff;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    
+    .developer-info p {
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e0f2f7;
+    }
+    
+    .developer-info p:last-child {
+      border-bottom: none;
+    }
+    
+    /* Emergency Hotlines Bar - SIMPLIFIED VERSION */
+    .emergency-contacts {
+      background-color: #0077b6;
+      color: white;
+      padding: 12px 0;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 999;
+    }
+    
+    .emergency-contacts .contacts-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+    
+    #emergencyHotlinesToggle {
+      cursor: pointer;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      user-select: none;
+      transition: color 0.3s ease;
+      background: none;
+      border: none;
+      color: white;
+      width: 100%;
+    }
+    
+    #emergencyHotlinesToggle:hover {
+      color: #caf0f8;
+    }
+    
+    #emergencyHotlinesToggle i.fa-chevron-down {
+      transition: transform 0.3s ease;
+    }
+    
+    .hotlines-content {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-out;
+      padding: 0 10px;
+    }
+    
+    .hotlines-content.open {
+      max-height: 200px;
+      padding-bottom: 15px;
+      margin-top: 10px;
+    }
+    
+    .contact-item {
+      background-color: #f0f8ff;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 2px solid #90e0ef;
+      min-width: 150px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #023e8a;
+    }
+    
+    .contact-item:hover {
+      background-color: #e0f2f7;
+      transform: translateY(-3px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .contact-item strong {
+      color: #0077b6;
+      display: block;
+      margin-bottom: 5px;
+      font-size: 1rem;
+    }
+    
+    .contact-item a {
+      color: #023e8a;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+    
+    .contact-item a:hover {
+      text-decoration: underline;
+    }
+    
+    .contact-translation {
+      font-style: italic;
+      font-size: 0.85rem;
+      color: #023e8a;
+      margin-top: 4px;
+    }
+    
+    /* General Translation Styling */
+    .translation {
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #023e8a;
+      display: block;
+      margin-top: 4px;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+      }
+      
+      .navbar-container {
+        flex-direction: column;
+        gap: 10px;
+        padding: 0 15px;
+      }
+      
+      .nav-links {
+        gap: 20px;
+      }
+      
+      .nav-link-main {
+        font-size: 0.95rem;
+      }
+      
+      .nav-translation {
+        font-size: 0.75rem;
+      }
+      
+      .page {
+        padding-top: 100px;
+        padding-bottom: 80px;
+      }
+      
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      
+      .hero-subtitle {
+        font-size: 1.2rem;
+      }
+      
+      .feature-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .feature-card {
+        padding: 25px 15px;
+      }
+      
+      .alarm-form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+      
+      .alarm-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      
+      .deleteAlarmBtn {
+        align-self: flex-end;
+        margin-left: 0;
+      }
+      
+      .emergency-contacts {
+        padding: 10px 0;
+      }
+      
+      .hotlines-content {
+        gap: 12px;
+      }
+      
+      .contact-item {
+        min-width: 130px;
+        padding: 10px 12px;
+      }
+      
+      .feature-detail-container {
+        padding: 20px 15px;
+      }
+      
+      .btn-exit {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+      
+      .mission-vision-container, .disclaimer {
+        padding: 20px 15px;
+      }
+      
+      .hotlines-content.open {
+        max-height: 300px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+      
+      .hero-subtitle {
+        font-size: 1.1rem;
+      }
+      
+      .dashboard-title {
+        font-size: 1.8rem;
+      }
+      
+      .nav-links {
+        gap: 15px;
+      }
+      
+      .btn-primary, .btn-secondary, .alarm-btn {
+        width: 100%;
+        padding: 16px;
+      }
+      
+      .feature-detail-heading {
+        font-size: 1.6rem;
+      }
+      
+      .contact-item {
+        min-width: 45%;
+      }
+      
+      .hotlines-content.open {
+        max-height: 400px;
+      }
+      
+      .form-label {
+        font-size: 0.95rem;
+      }
+      
+      .label-translation {
+        font-size: 0.8rem;
+      }
+    }
+    
+    /* Utility Classes */
+    .text-center {
+      text-align: center;
+    }
+    
+    .mb-20 {
+      margin-bottom: 20px;
+    }
+    
+    .mb-30 {
+      margin-bottom: 30px;
+    }
+    
+    .mt-20 {
+      margin-top: 20px;
+    }
+    
+    .mt-30 {
+      margin-top: 30px;
+    }
+    
+    /* Animation for page transitions */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .page.active {
+      animation: fadeIn 0.4s ease;
+    }
+    
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #90e0ef;
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0077b6;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Navigation Bar - Updated Design -->
+    <nav class="navbar">
+      <div class="navbar-container">
+        <a href="#" class="navbar-brand" id="homeNavBtn">
+          <img src="Blue and White Simple Medical Health Logo.png" class="navbar-logo" alt="BasMedCa Logo" width="36" height="36">
+          BasMedCa
+        </a>
+        <ul class="nav-links">
+          <li class="nav-link-item">
+            <a href="#" id="dashboardNavBtn" class="nav-link-main">Dashboard</a>
+            <span class="nav-translation">(Dashboard)</span>
+          </li>
+          <li class="nav-link-item">
+            <a href="#" id="aboutNavBtn" class="nav-link-main">About</a>
+            <span class="nav-translation">(Maipapan)</span>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Page -->
+    <section id="heroPage" class="page active">
+      <div class="container hero-container">
+        <h1 class="hero-title">BasMedCa</h1>
+        <p class="hero-subtitle">Your Personal Health Companion 
+          <span class="translation">(Ang Iyong Personal na Kaibigan Pagdating sa Kalusugan)</span>
+        </p>
+        
+        <div class="mission-vision-container">
+          <p class="mission-vision">
+            <strong>Mission:</strong> Our Vision. 
+            <span class="translation">(Ti Misyon: Ti Panagrugim.)</span>
+          </p>
+          <p class="mission-vision">
+            <strong>Vision:</strong> Our Mission. 
+            <span class="translation">(Ti Panagdangad: Ti Misyon.)</span>
+          </p>
+        </div>
+        
+        <div class="disclaimer">
+          <p><strong>Disclaimer:</strong> We're not medical professionals. The info here is only for basic knowledge about common medicine and simple emergencies. For serious conditions, emergencies, or medicine dosages, always talk to your doctor.</p>
+          <p class="translation">(Disclaimer: Saan kami a propesyonal nga mang-agas. Ti impormasyon ditoy ket para laeng iti basit a pannakaammo maipanggep kadagiti agas ken simple a emergency. No seryoso ti sakit wenno kasapulan ti eksaktong dosage ti agas, agpakita iti doktor mo.)</p>
+        </div>
+        
+        <button id="getStartedBtn" class="btn-primary">
+          <i class="fas fa-play-circle"></i> Get Started 
+          <span class="translation">(Mangrugi)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Dashboard Page -->
+    <section id="dashboardPage" class="page">
+      <div class="container dashboard-container">
+        <h2 class="dashboard-title">Welcome to BasMedCa Dashboard</h2>
+        <p class="dashboard-title translation">(Naawat ka iti BasMedCa Dashboard)</p>
+        
+        <p id="welcomeUser" class="welcome-text">
+          Hello! You are using BasMedCa as a guest.
+          <span class="translation">(Kumusta! Agususar ka iti BasMedCa kas meysa a bisita.)</span>
+        </p>
+        
+        <div class="feature-cards">
+          <div class="feature-card" data-feature="alarms">
+            <i class="fas fa-bell"></i>
+            <h3>Medicine Alarms</h3>
+            <p class="card-translation">(Para Palagip iti Oras ti Panagtumar)</p>
+          </div>
+          
+          <div class="feature-card" data-feature="dictionary">
+            <i class="fas fa-book-medical"></i>
+            <h3>Medicine Dictionary</h3>
+            <p class="card-translation">(Diksyonaryo ti Agas)</p>
+          </div>
+          
+          <div class="feature-card" data-feature="emergency">
+            <i class="fas fa-ambulance"></i>
+            <h3>Emergency Guide</h3>
+            <p class="card-translation">(Bayabay para iti Saan nga Mapakpakadaan a Pasamak)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Detail Pages -->
+    <section id="featureDetailPage" class="page">
+      <div class="container feature-detail-container">
+        <button id="exitFeatureBtn" class="btn-exit">
+          <i class="fas fa-arrow-left"></i> Back to Dashboard
+          <span class="translation">(Agsubli iti Dashboard)</span>
+        </button>
+        
+        <h2 id="featureDetailHeading" class="feature-detail-heading"></h2>
+        <p id="featureDetailHeadingTranslation" class="feature-detail-translation"></p>
+
+        <!-- UPDATED: Medicine Alarms Feature with Proper Labels -->
+        <div id="alarmsFeature" class="feature-section" style="display: none;">
+          <div class="alarm-form-grid">
+            <div class="form-group">
+              <label class="form-label">
+                Medicine Name
+                <span class="label-translation">(Nagan ti Agas)</span>
+              </label>
+              <input type="text" id="medicineName" placeholder="Enter medicine name" class="alarm-input" />
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">
+                Alarm Time
+                <span class="label-translation">(Oras ti Panagtumar)</span>
+              </label>
+              <input type="time" id="alarmTime" class="alarm-input" />
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">
+                Frequency
+                <span class="label-translation">(Kasano a Damdamo)</span>
+              </label>
+              <select id="frequency" class="alarm-select">
+                <option value="daily">Daily (Inaldaw-aldaw)</option>
+                <option value="weekly">Weekly (Linawas)</option>
+                <option value="custom">Custom (Naisina a Oras)</option>
+              </select>
+            </div>
+            
+            <div class="form-group alarm-btn-container">
+              <button id="addAlarmBtn" class="alarm-btn">
+                <i class="fas fa-bell"></i> Set Alarm
+                <span class="translation">(I-set ti Alarma)</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="alarm-list">
+            <h3 class="alarm-list-header">
+              Your Medicine Alarms
+              <span class="translation">(Pagpalagip ti Panagtumar ti Agas)</span>
+            </h3>
+            <div id="alarmList"></div>
+          </div>
+          
+          <div class="disclaimer mt-30">
+            <p>Alarms will play a loud beep sound to remind you.</p>
+            <p class="translation">(Adda iti natagari nga uni nga mangtulong tapno mangeg iti panglagip.)</p>
+          </div>
+        </div>
+
+        <!-- Medicine Dictionary Feature -->
+        <div id="dictionaryFeature" class="feature-section" style="display: none;">
+          <div class="search-wrapper">
+            <input type="text" id="medicineSearch" placeholder="Search for medicines..." class="search-box" />
+            <p class="search-translation">Search for medicines... <span class="translation">(Agbiruk ti agas...)</span></p>
+          </div>
+          <div id="medicineList" class="medicine-list"></div>
+        </div>
+
+        <!-- Emergency Guide Feature -->
+        <div id="emergencyFeature" class="feature-section" style="display: none;">
+          <div class="search-wrapper">
+            <input type="text" id="emergencySearch" placeholder="Search emergencies..." class="search-box" />
+            <p class="search-translation">Search emergencies... <span class="translation">(Agbiruk ti emerhensya...)</span></p>
+          </div>
+          <div id="emergencyList" class="emergency-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="aboutPage" class="page">
+      <div class="container about-container">
+        <h2>About BasMedCa</h2>
+        <p class="translation text-center">(Maipapan ti BasMedCa)</p>
+
+        <h3>Our Purpose</h3>
+        <p class="translation">(Ti Panggep Mi)</p>
+        <p>BasMedCa aims to provide basic medical care assistance through digital tools. Our goal is to empower individuals to manage their health more effectively by offering features like medicine reminders, a medical dictionary, and an emergency guide.</p>
+        <p class="translation">(Mangaim ti BasMedCa a mangipresenta ti basic medical care assistance babaen ti digital tools. Ti pakpakda mi ket a mangpasingked iti tao a manage ti kinasigudda a naimbag babaen ti panagoFFER ti features a kas medicine reminders, a medical dictionary, ken emergency guide.)</p>
+
+        <h3>The Developers</h3>
+        <p class="translation">(Dagiti Nangaramid)</p>
+        <div class="developer-info">
+          <p><strong>Eizel Zaila A. Dugay</strong></p>
+          <p><strong>Frances Seah A. Filog</strong></p>
+          <p><strong>Maya Beanca R. Libantino</strong></p>
+          <p><strong>Dhezza Mae B. Natabio</strong></p>
+          <p><strong>Giselah Mariam A. Ricafrente</strong></p>
+        </div>
+        
+        <button id="exitAboutBtn" class="btn-secondary">
+          <i class="fas fa-arrow-left"></i> Back to Dashboard
+          <span class="translation">(Agsubli iti Dashboard)</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Emergency Hotlines Bar - SIMPLIFIED WORKING VERSION -->
+  <footer class="emergency-contacts" id="emergencyFooter">
+    <div class="contacts-container">
+      <button id="emergencyHotlinesToggle" aria-expanded="false">
+        <i class="fas fa-phone-alt"></i> Emergency Hotlines 
+        <span class="translation">(Agiti Matawagan nu Adda Ti Pasamak)</span>
+        <i class="fas fa-chevron-down"></i>
+      </button>
+      <div id="hotlinesContent" class="hotlines-content">
+        <!-- Hotline numbers will be inserted here by JavaScript -->
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // The JavaScript code remains exactly the same as in your original
+    let alarms = JSON.parse(localStorage.getItem('mediCareAlarms')) || [];
+
+    // DOM Elements
+    const pages = {
+      hero: document.getElementById('heroPage'),
+      dashboard: document.getElementById('dashboardPage'),
+      featureDetail: document.getElementById('featureDetailPage'),
+      about: document.getElementById('aboutPage')
+    };
+
+    const welcomeUser = document.getElementById('welcomeUser');
+    const featureDetailHeading = document.getElementById('featureDetailHeading');
+    const featureDetailHeadingTranslation = document.getElementById('featureDetailHeadingTranslation');
+
+    // Feature sections
+    const alarmsFeature = document.getElementById('alarmsFeature');
+    const dictionaryFeature = document.getElementById('dictionaryFeature');
+    const emergencyFeature = document.getElementById('emergencyFeature');
+
+    // Initialize the application
+    function init() {
+      showPage('hero');  // Start on hero page
+      alarms.forEach(alarm => {
+        if (alarm.active) {
+          setAlarmNotification(alarm);
+        }
+      });
+    }
+
+    // Page navigation
+    function showPage(pageName) {
+      Object.values(pages).forEach(page => page.classList.remove('active'));
+      pages[pageName].classList.add('active');
+
+      if (pageName === 'dashboard') {
+        updateWelcomeMessage();
+      }
+    }
+
+    function updateWelcomeMessage() {
+      // Already updated in the HTML
+    }
+
+    // Event Listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('getStartedBtn').addEventListener('click', () => showPage('dashboard'));
+      document.getElementById('homeNavBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage('hero');
+      });
+      document.getElementById('dashboardNavBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage('dashboard');
+      });
+      document.getElementById('aboutNavBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage('about');
+      });
+      document.getElementById('exitAboutBtn').addEventListener('click', () => showPage('dashboard'));
+      document.getElementById('exitFeatureBtn').addEventListener('click', () => {
+        alarmsFeature.style.display = 'none';
+        dictionaryFeature.style.display = 'none';
+        emergencyFeature.style.display = 'none';
+        showPage('dashboard');
+      });
+
+      document.querySelectorAll('.feature-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const feature = card.getAttribute('data-feature');
+          openFeature(feature);
+        });
+      });
+
+      init();
+      renderEmergencyContacts(); // Make sure this is called
+    });
+
+    // Open Feature
+    function openFeature(feature) {
+      // Hide all features first
+      alarmsFeature.style.display = 'none';
+      dictionaryFeature.style.display = 'none';
+      emergencyFeature.style.display = 'none';
+
+      showPage('featureDetail');
+      let headingText = '';
+      let headingTranslation = '';
+
+      if (feature === 'alarms') {
+        headingText = 'Medicine Alarms';
+        headingTranslation = 'Para Palagip iti Oras ti Panagtumar';
+        alarmsFeature.style.display = 'block';
+        initAlarms();
+      } else if (feature === 'dictionary') {
+        headingText = 'Medicine Dictionary';
+        headingTranslation = 'Diksyonaryo ti Agas';
+        dictionaryFeature.style.display = 'block';
+        initDictionary();
+      } else if (feature === 'emergency') {
+        headingText = 'Emergency Guide';
+        headingTranslation = 'Bayabay para iti Saan nga Mapakpakadaan a Pasamak';
+        emergencyFeature.style.display = 'block';
+        initEmergency();
+      }
+
+      featureDetailHeading.textContent = headingText;
+      featureDetailHeadingTranslation.textContent = headingTranslation;
+    }
+
+// === UPDATED Medicine Alarms with Beep-Beep Pattern ===
+function initAlarms() {
+  const alarmList = document.getElementById('alarmList');
+  const addAlarmBtn = document.getElementById('addAlarmBtn');
+  let localAlarms = [...alarms];
+  
+  // Variables for alarm sound control
+  let currentBeepInterval = null;
+  let currentAlertDiv = null;
+  let autoRemoveTimeout = null;
+
+  function renderAlarms() {
+    alarmList.innerHTML = '';
+    if (localAlarms.length === 0) {
+      alarmList.innerHTML = `
+        <div class="text-center" style="padding: 30px; color: #666;">
+          <i class="fas fa-bell-slash" style="font-size: 2rem; margin-bottom: 15px;"></i>
+          <p>No alarms set.</p>
+          <p class="translation">(Awan ti alarma a na-set.)</p>
+          <p style="margin-top: 15px; font-size: 0.9rem; color: #666;">
+            Set your first alarm using the form above.
+            <span class="translation">(I-set ti umuna nga alarma babaen ti form iti ngato.)</span>
+          </p>
+        </div>`;
+      return;
+    }
+    
+    localAlarms.forEach(alarm => {
+      const div = document.createElement('div');
+      div.className = 'alarm-item';
+
+      div.innerHTML = `
+        <div class="alarm-details">
+          <div class="alarm-time">${formatTime(alarm.alarmTime)}</div>
+          <div class="alarm-medicine-info">
+            <strong>${alarm.medicineName}</strong>
+            <span class="translation">(${alarm.medicineName})</span>
+          </div>
+          <div class="alarm-frequency">
+            Frequency: ${formatFrequency(alarm.frequency)}
+            <span class="translation">(${formatFrequencyTranslation(alarm.frequency)})</span>
+          </div>
+        </div>
+        <button class="deleteAlarmBtn" data-id="${alarm.id}" title="Delete alarm">
+          <i class="fas fa-trash-alt"></i>
+          <span class="translation">(Ikkaten)</span>
+        </button>
+      `;
+      alarmList.appendChild(div);
+    });
+
+    // Delete listeners
+    alarmList.querySelectorAll('.deleteAlarmBtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        localAlarms = localAlarms.filter(a => a.id != id);
+        alarms = localAlarms;
+        localStorage.setItem('mediCareAlarms', JSON.stringify(alarms));
+        renderAlarms();
+      });
+    });
+  }
+
+  function formatTime(time) {
+    const [hours, minutes] = time.split(':');
+    const hour = parseInt(hours);
+    const ampm = hour >= 12 ? 'PM' : 'AM';
+    const formattedHour = hour % 12 || 12;
+    return `${formattedHour}:${minutes} ${ampm}`;
+  }
+
+  function formatFrequency(frequency) {
+    const frequencyMap = {
+      'daily': 'Daily',
+      'weekly': 'Weekly',
+      'custom': 'Custom'
+    };
+    return frequencyMap[frequency] || frequency;
+  }
+
+  function formatFrequencyTranslation(frequency) {
+    const translationMap = {
+      'daily': 'Inaldaw-aldaw',
+      'weekly': 'Linawas',
+      'custom': 'Naisina a Oras'
+    };
+    return translationMap[frequency] || frequency;
+  }
+
+  // Function to stop the alarm sound
+  function stopAlarmSound() {
+    if (currentBeepInterval) {
+      clearInterval(currentBeepInterval);
+      currentBeepInterval = null;
+    }
+  }
+
+  // Function to play a single beep pair (high-low)
+  function playBeepPair() {
+    if (!window.AudioContext && !window.webkitAudioContext) {
+      // Fallback: Just log to console
+      console.log("BEEP! Time for medicine!");
+      return;
+    }
+    
+    try {
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      
+      // First beep (higher pitch - 1000Hz)
+      const oscillator1 = audioContext.createOscillator();
+      const gainNode1 = audioContext.createGain();
+      
+      oscillator1.connect(gainNode1);
+      gainNode1.connect(audioContext.destination);
+      
+      oscillator1.frequency.setValueAtTime(1000, audioContext.currentTime);
+      oscillator1.type = 'sine';
+      
+      gainNode1.gain.setValueAtTime(0, audioContext.currentTime);
+      gainNode1.gain.linearRampToValueAtTime(0.7, audioContext.currentTime + 0.1);
+      gainNode1.gain.setValueAtTime(0.7, audioContext.currentTime + 0.2);
+      gainNode1.gain.linearRampToValueAtTime(0, audioContext.currentTime + 0.3);
+      
+      oscillator1.start(audioContext.currentTime);
+      oscillator1.stop(audioContext.currentTime + 0.3);
+      
+      // Second beep (lower pitch - 800Hz) after 0.4 seconds
+      setTimeout(() => {
+        const oscillator2 = audioContext.createOscillator();
+        const gainNode2 = audioContext.createGain();
+        
+        oscillator2.connect(gainNode2);
+        gainNode2.connect(audioContext.destination);
+        
+        oscillator2.frequency.setValueAtTime(800, audioContext.currentTime);
+        oscillator2.type = 'sine';
+        
+        gainNode2.gain.setValueAtTime(0, audioContext.currentTime);
+        gainNode2.gain.linearRampToValueAtTime(0.7, audioContext.currentTime + 0.1);
+        gainNode2.gain.setValueAtTime(0.7, audioContext.currentTime + 0.2);
+        gainNode2.gain.linearRampToValueAtTime(0, audioContext.currentTime + 0.3);
+        
+        oscillator2.start(audioContext.currentTime);
+        oscillator2.stop(audioContext.currentTime + 0.3);
+        
+        // Close context after second beep finishes
+        setTimeout(() => {
+          try {
+            audioContext.close();
+          } catch (e) {
+            // Ignore close errors
+          }
+        }, 300);
+      }, 400);
+      
+    } catch (error) {
+      console.error("Error playing beep:", error);
+    }
+  }
+
+  // Main alarm sound function - plays beep-beep pattern for 1 minute
+  function playAlarmSound() {
+    stopAlarmSound();
+    
+    // Simple beep-beep pattern every 2 seconds for 60 seconds
+    let beepCount = 0;
+    const maxBeeps = 30; // 30 beep pairs over 60 seconds
+    
+    currentBeepInterval = setInterval(() => {
+      playBeepPair();
+      beepCount++;
+      
+      if (beepCount >= maxBeeps) {
+        stopAlarmSound();
+      }
+    }, 2000); // Beep every 2 seconds
+    
+    // Play first beep immediately
+    playBeepPair();
+  }
+
+  // Function to show notification and play alarm
+  function showNotification(medicineName) {
+    // Play the 1-minute alarm sound
+    playAlarmSound();
+    
+    const message = `Time to take your ${medicineName}! (Oras ti panagtumar ti ${medicineName}!)`;
+    
+    if (Notification.permission === 'granted') {
+      new Notification('Medicine Reminder', {
+        body: message,
+        icon: 'https://cdn-icons-png.flaticon.com/512/206/206853.png',
+        requireInteraction: true // Makes notification stay until user interacts
+      });
+    } else {
+      alert(message + "\n\nClick OK to stop the alarm sound.");
+      stopAlarmSound(); // Stop sound when alert is dismissed
+    }
+    
+    showOnScreenAlert(message);
+  }
+
+  // Function to show on-screen alert
+  function showOnScreenAlert(message) {
+    // Remove any existing alert
+    if (currentAlertDiv && currentAlertDiv.parentElement) {
+      currentAlertDiv.remove();
+    }
+    if (autoRemoveTimeout) {
+      clearTimeout(autoRemoveTimeout);
+    }
+    
+    currentAlertDiv = document.createElement('div');
+    currentAlertDiv.id = 'alarmAlert';
+    
+    // Create alert content
+    currentAlertDiv.innerHTML = `
+      <div style="margin-bottom: 20px; text-align: center;">
+        <i class="fas fa-bell" style="font-size: 2.5rem; color: #0077b6; margin-bottom: 15px;"></i>
+        <h3 style="color: #0077b6; margin-bottom: 10px;">Medicine Reminder</h3>
+        <p style="font-size: 1.2rem; margin-bottom: 10px; font-weight: 600;">${message}</p>
+        <p style="font-size: 0.9rem; color: #666; margin-bottom: 5px;">
+          Alarm will sound for 1 minute or until dismissed.
+          <span class="translation">(Aguni ti alarma iti 1 a minuto wenno aginggana maikkat.)</span>
+        </p>
+      </div>
+      <button id="stopAlarmButton" style="padding: 12px 30px; background: #0077b6; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 1.1rem; font-weight: 600; width: 100%;">
+        <i class="fas fa-stop-circle"></i> Stop Alarm & Dismiss
+        <span class="translation">(Isardeng ti Alarma & Ikkaten)</span>
+      </button>
+    `;
+    
+    currentAlertDiv.style.cssText = `
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      background: #fff; border: 3px solid #0077b6; padding: 30px; z-index: 10000;
+      border-radius: 15px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      min-width: 350px; max-width: 90vw; animation: pulse 2s infinite;
+    `;
+    
+    // Add pulse animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(0, 119, 182, 0.7); }
+        70% { box-shadow: 0 0 0 20px rgba(0, 119, 182, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(0, 119, 182, 0); }
+      }
+    `;
+    document.head.appendChild(style);
+    
+    // Add to document
+    document.body.appendChild(currentAlertDiv);
+    
+    // Add click handler to stop button
+    document.getElementById('stopAlarmButton').addEventListener('click', function() {
+      stopAlarmSound();
+      if (autoRemoveTimeout) {
+        clearTimeout(autoRemoveTimeout);
+      }
+      if (currentAlertDiv && currentAlertDiv.parentElement) {
+        currentAlertDiv.remove();
+      }
+    });
+    
+    // Auto-remove after 65 seconds (5 seconds after sound stops)
+    autoRemoveTimeout = setTimeout(() => { 
+      if (currentAlertDiv && currentAlertDiv.parentElement) {
+        stopAlarmSound();
+        currentAlertDiv.remove();
+        currentAlertDiv = null;
+      }
+    }, 65000);
+  }
+
+  // Alarm scheduling functions
+  function setAlarmNotification(alarm) {
+    if (!('Notification' in window)) return;
+    if (Notification.permission === 'default') {
+      Notification.requestPermission().then(permission => {
+        if (permission === 'granted') scheduleNotification(alarm);
+      });
+    } else if (Notification.permission === 'granted') {
+      scheduleNotification(alarm);
+    }
+  }
+
+  function scheduleNotification(alarm) {
+    const now = new Date();
+    const [alarmHours, alarmMinutes] = alarm.alarmTime.split(':');
+    let alarmDateTime = new Date();
+    alarmDateTime.setHours(parseInt(alarmHours), parseInt(alarmMinutes), 0, 0);
+
+    if (alarmDateTime <= now) {
+      alarmDateTime.setDate(alarmDateTime.getDate() + 1);
+    }
+
+    const timeout = alarmDateTime.getTime() - now.getTime();
+
+    if (alarm.timeoutId) clearTimeout(alarm.timeoutId);
+
+    alarm.timeoutId = setTimeout(() => {
+      showNotification(alarm.medicineName);
+
+      if (alarm.frequency === 'daily') {
+        alarmDateTime.setDate(alarmDateTime.getDate() + 1);
+        const updatedAlarm = { ...alarm, active: true };
+        const alarmIndex = alarms.findIndex(a => a.id === alarm.id);
+        if (alarmIndex > -1) {
+          alarms[alarmIndex] = updatedAlarm;
+          localStorage.setItem('mediCareAlarms', JSON.stringify(alarms));
+        }
+        setAlarmNotification(updatedAlarm);
+      }
+    }, timeout);
+  }
+
+  // Add alarm button event listener
+  addAlarmBtn.addEventListener('click', () => {
+    const medicineNameInput = document.getElementById('medicineName');
+    const alarmTimeInput = document.getElementById('alarmTime');
+    const frequencySelect = document.getElementById('frequency');
+
+    const medicineName = medicineNameInput.value.trim();
+    const alarmTime = alarmTimeInput.value;
+    const frequency = frequencySelect.value;
+
+    if (!medicineName || !alarmTime) {
+      alert('Please fill in all fields. (Punan dagiti fields.)');
+      return;
+    }
+
+    const alarm = {
+      id: Date.now(),
+      medicineName,
+      alarmTime,
+      frequency,
+      active: true,
+      timeoutId: null
+    };
+
+    localAlarms.push(alarm);
+    alarms = localAlarms;
+    localStorage.setItem('mediCareAlarms', JSON.stringify(alarms));
+    renderAlarms();
+    setAlarmNotification(alarm);
+
+    // Clear form
+    medicineNameInput.value = '';
+    alarmTimeInput.value = '';
+    frequencySelect.value = 'daily';
+    
+    // Show success message
+    const successMsg = document.createElement('div');
+    successMsg.innerHTML = `
+      <div style="background: #d4edda; color: #155724; padding: 12px; border-radius: 8px; margin-top: 15px; text-align: center;">
+        <i class="fas fa-check-circle"></i> Alarm set successfully!
+        <div class="translation">(Na-set ti alarma!)</div>
+        <div style="font-size: 0.9rem; margin-top: 5px;">
+          Alarm will beep for 1 minute when triggered.
+          <span class="translation">(Ag-beep ti alarma iti 1 a minuto no tiempo na.)</span>
+        </div>
+      </div>
+    `;
+    alarmList.parentNode.insertBefore(successMsg, alarmList);
+    setTimeout(() => successMsg.remove(), 5000);
+  });
+
+  renderAlarms();
+}
+
+    // === Medicine Dictionary ===
+    function initDictionary() {
+      const medicines = [
+        {
+          category: 'Pain Relievers',
+          categoryTranslation: '(Pampababa ti Sakit)',
+          items: [
+            { name: 'Ibuprofen', description: 'Helps with pain, fever, and swelling. Good for headaches and muscle aches.', descriptionTranslation: '(Makatulong iti sakit, gurigor, ken panagngelngel. Maayo para iti sakit ti bungo ken sakit ti muscle.)' },
+            { name: 'Acetaminophen', description: 'Reduces pain and fever. Common for colds, flu, and general aches.', descriptionTranslation: '(Pabassiten ti sakit ken gurigor. Kadawyan para iti sipon, trangkaso, ken sabsabali a sakit.)' },
+            { name: 'Aspirin', description: 'Used for pain, fever, and swelling. Can also help prevent blood clots (ask a doctor).', descriptionTranslation: '(Usaren para iti sakit, gurigor, ken panagngelngel. Makatulong met a manglapped iti panagbekkel ti dara (agsaludsod iti doktor).)' },
+            { name: 'Alaxan', description: 'Relieves body pain and inflammation from its source. Take as directed.', descriptionTranslation: '(Makatulong a mangpalpak ti sakit ti bagi ken inflammation. Agtumar kas imbilin.)' },
+            { name: 'Bioflu', description: 'Helps relieve fever, cough, runny nose, and body pain.', descriptionTranslation: '(Tumulong nga mangbabaw ti gurigor, uyek, sipon, ken sakit ti bagbagi.)' }
+          ]
+        },
+        {
+          category: 'Blood Pressure Medications',
+          categoryTranslation: '(Agas para iti Alta Presyon)',
+          items: [
+            { name: 'Lisinopril', description: 'Helps relax blood vessels to lower high blood pressure. Take as directed by your doctor.', descriptionTranslation: '(Makatulong a mangpalukneng kadagiti dara ti urat tapno pabassiten ti alta presyon. Agtumar kas imbilin ti doktor.)' },
+            { name: 'Amlodipine', description: 'Works by relaxing blood vessels, making it easier for your heart to pump blood. Used for high blood pressure and chest pain.', descriptionTranslation: '(Agtrabaho babaen ti panangpalukneng kadagiti urat ti dara, a mangpalaka iti panagbomba ti puso iti dara. Usaren para iti alta presyon ken sakit ti barukong.)' },
+            { name: 'Losartan', description: 'Helps relax blood vessels to lower high blood pressure. Important to take regularly.', descriptionTranslation: '(Makatulong a mangpalukneng kadagiti urat ti dara tapno pabassiten ti alta presyon. Importante a regular nga agtumar.)' },
+            { name: 'Calcibloc', description: 'Helps to lower blood pressure and treat heart problems. Consult a doctor for detailed usage.', descriptionTranslation: '(Makatulong a pabassiten ti presyon ti dara ken mangagas kadagiti problema ti puso. Agsaludsod iti doktor para iti naimbag a panagusar.)' }
+          ]
+        },
+        {
+          category: 'Diabetes Medications',
+          categoryTranslation: '(Agas para iti Diabetes)',
+          items: [
+            { name: 'Metformin', description: 'Helps your body use insulin better and lowers sugar made by your liver. For type 2 diabetes.', descriptionTranslation: '(Makatulong iti bagim a nasaysayaat nga usaren ti insulin ken pabassiten ti asukar nga aramiden ti ataymo. Para iti type 2 diabetes.)' },
+            { name: 'Insulin', description: 'A hormone that helps sugar get into your cells for energy. Used for both type 1 and some type 2 diabetes.', descriptionTranslation: '(Maysa a hormone a makatulong iti asukar a sumrek kadagiti selulam para iti enerhiya. Usaren para iti type 1 ken dadduma a type 2 diabetes.)' },
+            { name: 'Gliclazide', description: 'Helps control blood sugar levels for people with type 2 diabetes. Do not skip meals while taking it. Consult a doctor for detailed usage.', descriptionTranslation: '(Makatulong a mangkontrol ti blood sugar levels para kadagiti tao nga adda type 2 diabetes. Saan a laktawan ti makan agraman no agtumar. Agsaludsod iti doktor para iti naimbag a panagusar.)' }
+          ]
+        },
+        {
+          category: 'Antibiotics',
+          categoryTranslation: '(Antibiotiko)',
+          items: [
+            { name: 'Amoxicillin', description: 'Fights bacterial infections like ear infections, strep throat, and pneumonia. Finish the full course even if you feel better.', descriptionTranslation: '(Manglaban kadagiti impeksyon ti bakterya kas iti impeksyon ti lapayag, strep throat, ken pneumonia. Tapusen ti intero a kurso uray no nasaysayaat ti riknam.)' },
+            { name: 'Azithromycin', description: 'Treats various bacterial infections, including some respiratory and skin infections. Take as prescribed.', descriptionTranslation: '(Mangagas kadagiti nadumaduma a impeksyon ti bakterya, agraman dagiti impeksyon ti panaganges ken kudil. Agtumar kas nareseta.)' }
+          ]
+        },
+        {
+          category: 'Antacids',
+          categoryTranslation: '(Antasid)',
+          items: [
+            { name: 'Omeprazole', description: 'Reduces the amount of acid your stomach makes. Used for heartburn and acid reflux.', descriptionTranslation: '(Pabassiten ti kaadu ti asido nga aramiden ti tiyanmo. Usaren para iti heartburn ken acid reflux.)' },
+            { name: 'Ranitidine', description: 'Lowers stomach acid. Helps with heartburn and ulcers. Note: Check with your doctor as it may be recalled in some regions.', descriptionTranslation: '(Pabassiten ti asido ti tiyan. Makatulong iti heartburn ken ulser. Pauna: Agsaludsod iti doktor no naala manen kadagiti dadduma a rehion.)' },
+            { name: 'Maalox', description: 'Relieves heartburn, acid indigestion, and stomach pain. Neutralizes stomach acid. Take after meals and not with other medicines.', descriptionTranslation: '(Makatulong a mangpalpak ti heartburn, acid indigestion, ken sakit ti tiyan. Neutralizes ti asido ti tiyan. Agtumar babaen ti makan ken saan a same time iti sabsabali a agas.)' }
+          ]
+        },
+        {
+          category: 'Vitamins',
+          categoryTranslation: '(Bitamina)',
+          items: [
+            { name: 'Mutilem', description: 'A multivitamin supplement to support overall health. Consult a doctor for detailed usage.', descriptionTranslation: '(Maysa a multivitamin supplement a mangsuporta iti overall health. Agsaludsod iti doktor para iti naimbag a panagusar.)' },
+            { name: 'Vitamin B-Complex', description: 'Supports energy production and nerve health. Common for fatigue and stress relief. Consult a doctor for detailed usage.', descriptionTranslation: '(Mangsuporta iti energy production ken nerve health. Kadawyan para iti panagpangpangawa ken stress relief. Agsaludsod iti doktor para iti naimbag a panagusar.)' }
+          ]
+        },
+        {
+          category: 'Gout',
+          categoryTranslation: '(Agas para iti Gout)',
+          items: [
+            { name: 'Allopurinol', description: 'Reduces uric acid levels to prevent gout attacks. Take as prescribed by a doctor.', descriptionTranslation: '(Pabassiten ti uric acid levels tapno manglapped iti gout attacks. Agtumar kas nareseta ti doktor.)' }
+          ]
+        },
+        {
+          category: 'Anti-Vertigo',
+          categoryTranslation: '(Agas para iti Anti-Vertigo)',
+          items: [
+            { name: 'Betahistine', description: 'Helps reduce dizziness and vertigo symptoms. Consult a doctor for detailed usage.', descriptionTranslation: '(Makatulong a pabassiten ti dizziness ken vertigo symptoms. Agsaludsod iti doktor para iti naimbag a panagusar.)' },
+            { name: 'Cinnarizine', description: 'Treats motion sickness and vertigo. Take before travel if needed. Consult a doctor for detailed usage.', descriptionTranslation: '(Mangagas iti motion sickness ken vertigo. Agtumar a mangrugi no needed para iti travel. Agsaludsod iti doktor para iti naimbag a panagusar.)' },
+            { name: 'Bonamine', description: 'Prevents nausea and vertigo, especially from motion. Consult a doctor for detailed usage.', descriptionTranslation: '(Manglapped iti nausea ken vertigo, agraman iti motion. Agsaludsod iti doktor para iti naimbag a panagusar.)' }
+          ]
+        },
+        {
+          category: 'Fever, Coughs, and Cold',
+          categoryTranslation: '(Gurigor, Uyek, ken Sipon)',
+          items: [
+            { name: 'Neozep', description: 'Used for colds and allergies.', descriptionTranslation: '(Mausar para iti allergy ken sipon.)' },
+            { name: 'Solmux', description: 'Helps to remove phlegm and makes coughing easier.', descriptionTranslation: '(Makatulong nga mangikkat iti plema ken palakaen na iti pinag-uyek.)' },
+            { name: 'Biogesic', description: 'Used to relieve pain, fever, headache, body pain, and even head aches.', descriptionTranslation: '(Mausar para pagpaay iti sakit, gurigor, sakit ti ulo, sakit ti bagbagi, ken uray sakit ti ngipen.)' }
+          ]
+        },
+        {
+          category: 'High Cholesterol',
+          categoryTranslation: '(Nangato nga Cholesterol)',
+          items: [
+            { name: 'Atorvastatin', description: 'Lowers bad cholesterol and helps prevent heart attacks and strokes.', descriptionTranslation: '(Mangibaba ti madi a cholesterol ken tumulong nga mangiliklik iti atake ti puso ken stroke.)' },
+            { name: 'Simvastatin', description: 'Used to control cholesterol levels in the blood and helps keep the heart healthy.', descriptionTranslation: '(Mang-kontrol iti kolesterol iti dara ken tumulong nga agtalinaed a nasayaat ti puso.)' }
+          ]
+        },
+        {
+          category: 'Allergies',
+          categoryTranslation: '(Para Allergies)',
+          items: [
+            { name: 'Cetirizine', description: 'Used to relieve sneezing, runny nose, watery eyes, and allergies.', descriptionTranslation: '(Mausar tapno mapukaw ti pangbaen, panagsaloy ti sipon, agluw-luwa nga mat-mata, ken alerhiya.)' }
+          ]
+        }
+      ];
+
+      const medicineList = document.getElementById('medicineList');
+      const medicineSearch = document.getElementById('medicineSearch');
+
+      function renderMedicines(filter = '') {
+        medicineList.innerHTML = '';
+        const lowerFilter = filter.toLowerCase();
+        let foundAny = false;
+
+        if (lowerFilter.length < 1) {
+          medicineList.innerHTML = '<div class="text-center" style="padding: 40px; color: #666;"><i class="fas fa-search" style="font-size: 2rem; margin-bottom: 15px;"></i><p>Start typing to search for medicines.</p><p class="translation">(Mangrugi nga ag-type tapno agbiruk ti agas.)</p></div>';
+          return;
+        }
+
+        medicines.forEach(category => {
+          const filteredItems = category.items.filter(item => {
+            const lowerName = item.name.toLowerCase();
+            const lowerDesc = item.description.toLowerCase();
+            const lowerDescTrans = item.descriptionTranslation.toLowerCase();
+            
+            const exactMatch = lowerName === lowerFilter;
+            const substringMatch = 
+              lowerName.includes(lowerFilter) ||
+              lowerDesc.includes(lowerFilter) ||
+              lowerDescTrans.includes(lowerFilter);
+            
+            return exactMatch || substringMatch;
+          });
+
+          if (filteredItems.length > 0) {
+            foundAny = true;
+            const catDiv = document.createElement('div');
+            catDiv.className = 'medicine-category';
+
+            const header = document.createElement('div');
+            header.className = 'category-header';
+            header.innerHTML = `
+              <span>${category.category} <span class="translation">${category.categoryTranslation}</span></span>
+              <span><i class="fas fa-chevron-down"></i></span>
+            `;
+
+            const content = document.createElement('div');
+            content.className = 'category-content';
+
+            filteredItems.forEach(item => {
+              const medDiv = document.createElement('div');
+              medDiv.className = 'medicine-item';
+
+              medDiv.innerHTML = `
+                <h4>${item.name}</h4>
+                <p class="step-text">${item.description}</p>
+                <p class="step-translation">${item.descriptionTranslation}</p>
+              `;
+
+              content.appendChild(medDiv);
+            });
+
+            catDiv.appendChild(header);
+            catDiv.appendChild(content);
+            medicineList.appendChild(catDiv);
+          }
+        });
+
+        if (!foundAny && lowerFilter.length >= 1) {
+          medicineList.innerHTML = '<div class="text-center" style="padding: 40px; color: #666;"><i class="fas fa-exclamation-circle" style="font-size: 2rem; margin-bottom: 15px;"></i><p>No medicines found matching your search.</p><p class="translation">(Awan ti agas a kapada ti inaramid mo a panagbiruk.)</p></div>';
+        }
+      }
+
+      medicineSearch.addEventListener('input', () => {
+        renderMedicines(medicineSearch.value);
+      });
+
+      renderMedicines();
+    }
+
+    // === Emergency Guide (Step-by-Step) ===
+    function initEmergency() {
+      const emergencies = [
+        {
+          title: 'Dizziness or Lightheadedness',
+          titleTranslation: '(Panagulaw)',
+          keywords: ['Dizziness', 'Maulaw', 'Lightheadedness', 'Agkakapsut'],
+          steps: [
+            { text: 'Sit still or lie down right away.', translation: '(Agtugaw wenno agidda a sigud.)' },
+            { text: 'Drink water or juice slowly.', translation: '(Innayaden nga uminom ti danum wenno juice.)' },
+            { text: 'Take deep, steady breaths.', translation: '(Aganges ti nauneg ken nainnayad.)' },
+            { text: 'Rest until you feel stable before standing again.', translation: '(Aginana aginggana mayat ti rikna sakbay a tumakder manen.)' }
+          ]
+        },
+        {
+          title: 'Fever or Flu',
+          titleTranslation: '(Gurigor)',
+          keywords: ['Trangkaso', 'Gurigor', 'Fever', 'Flu'],
+          steps: [
+            { text: 'Take temperature and note it down.', translation: '(Alaen ti temparatura ti bagi ken tandaanan.)' },
+            { text: 'Drink or eat plenty of fluid like water or soup.', translation: '(Mangan wenno umigop ti addu a danum wennu digo.)' },
+            { text: 'Take paracetamol if fever is high.', translation: '(Agtumar ti paracetamol nu nangato ti gurigor.)' },
+            { text: 'Rest in a cool, quiet room and monitor your condition.', translation: '(Aginana ayanti nalamiis ken naulimek a lugar ken bantayan ti rikriknaem.)' }
+          ]
+        },
+        {
+          title: 'Allergic Reaction',
+          titleTranslation: '(Reaksyon ti Allergy)',
+          keywords: ['allergy', 'reaction', 'anaphylaxis', 'hives', 'swelling'],
+          steps: [
+            { text: 'Move away from what caused the allergy.', translation: '(Umadayo iti naggapwan iti alerhiya.)' },
+            { text: 'Take Cetirizine if symptoms are mild like sneezing or itchy skin.', translation: '(Agtumar ti Cetirizine no haan unay a nakaro ti sintomas kasla panagbaeng ken nabudo a kudil.)' },
+            { text: 'Use the EpiPen if it gets worse or breathing becomes hard.', translation: '(Agusar ti EpiPen nu kumaro wenno magitan ka nga umages.)' },
+            { text: 'Call for help or go to the nearest clinic right away.', translation: '(Tumawag iti tulong wenno mapan ti asideg nga clinic a sigod.)' }
+          ]
+        },
+        {
+          title: 'Scrapes or Cuts',
+          titleTranslation: '(Sugat)',
+          keywords: ['sugat', 'wound', 'cut', 'blood'],
+          steps: [
+            { text: 'Wash hands thoroughly.', translation: '(Bugwan a nasayaat ti im-ima.)' },
+            { text: 'Clean the wound gently with soap and water.', translation: '(Agusar ti sabon ken danum ken innayaden nga dalusan iti sugat.)' },
+            { text: 'Apply antiseptic or alcohol-free wound ointment.', translation: '(Agusar ti antiseptic wenno wound ointemnt nga awan ti alcohol.)' },
+            { text: 'Cover with a clean bandage and change daily.', translation: '(Agusar ti nadalus nga bandage a pangtakkob ti sugat ken suktan nga innaldaw.)' }
+          ]
+        },
+        {
+          title: 'Indigestion',
+          titleTranslation: '(Sakit ti Buksit)',
+          keywords: ['Indigestion', 'Stomach Pain', 'Sakit ti Tiyan'],
+          steps: [
+            { text: 'Stop eating for a few hours. Let your stomach rest.', translation: '(Isardeng ti mangan ti mano nga oras tapno paginanaen ti tiyan.)' },
+            { text: 'Sip water slowly to stay hydrated.', translation: '(Innayaden nga uminom ti danum.)' },
+            { text: 'Eat bland food like rice, banana, or crackers.', translation: '(Mangan ti natatamnay nga makan kasla inapoy, saba, wennu biskwit.)' },
+            { text: 'Take antacid if needed and avoid greasy or spicy foods.', translation: '(Agtumar ti para sakit ti tiyan ken lik-likan ti mangan ti namantika ken naadat nga mak-makan.)' }
+          ]
+        },
+        {
+          title: 'Small Burns (1st Degree Only)',
+          titleTranslation: '(Nasinit)',
+          keywords: ['burns', 'nasinit', 'heat', 'scald'],
+          steps: [
+            { text: 'Cool the burnt area with cool (not icy cold) running water for 10-15 minutes.', translation: '(Palamiisen ti nasinit nga parte ti bagi, agusar iti agtar-taray ken nalamis ngem haan nga agyel-yelo nga danum. Aramiden detuy ti 10-15 a minuto.)' },
+            { text: 'Gently pat dry with a clean towel.', translation: '(Innayaden nga punasan ti nadalus a lupot.)' },
+            { text: 'Apply aloe vera gel or burn cream.', translation: '(Agusar ti aloe vera gel wennu burn cream.)' },
+            { text: 'Leave it loosely covered to heal.', translation: '(Baybay-an a nalukay ti pannakabungon na.)' }
+          ]
+        },
+        {
+          title: 'Joint Pain',
+          titleTranslation: '(Joint Pain)',
+          keywords: ['nasakit', 'joint', 'arthritis', 'nasakit nga joints'],
+          steps: [
+            { text: 'Stop moving the sore area and rest.', translation: '(Pagina-naen wennu haan nga gargarawen iti nasakit a parte.)' },
+            { text: 'Wrap with a bandage or lightly compress.', translation: '(Bungunen ti bandage wennu piriten a nalag-an.)' },
+            { text: 'Apply ice for 15-20 minutes every hour.', translation: '(Ikkan ti yelo iti uneg ti 15-20 nga minuto kada oras.)' },
+            { text: 'Keep it elevated above heart level to reduce swelling.', translation: '(Italinaed nga nangat-ngato ngem ti puso tapno haan nga lumteg.)' }
+          ]
+        },
+        {
+          title: 'Head Ache',
+          titleTranslation: '(Sakit ti Ulo)',
+          keywords: ['sakit ti ulo', 'head ache'],
+          steps: [
+            { text: 'Rest in a quiet, calm, and dark place to relax your eyes.', translation: '(Agin-nana iti naulimek, kalmado, ken nalidem a lugar tapno i-relax ti mata.)' },
+            { text: 'Drink water.', translation: '(Uminum ti danum.)' },
+            { text: 'Avoid bright lights and loud sounds.', translation: '(Umiwas iti nalawag nga silaw ken natatagari nga un-uni.)' },
+            { text: 'Take medicine, specifically pain relievers.', translation: '(Agtumar ti agas lalo iti pain relievers.)' }
+          ]
+        }
+      ];
+
+      const emergencyList = document.getElementById('emergencyList');
+      const emergencySearch = document.getElementById('emergencySearch');
+
+      function renderEmergencies(filter = '') {
+        emergencyList.innerHTML = '';
+        const lowerFilter = filter.toLowerCase();
+        let foundAny = false;
+
+        if (lowerFilter.length < 2) {
+          emergencyList.innerHTML = '<div class="text-center" style="padding: 40px; color: #666;"><i class="fas fa-search" style="font-size: 2rem; margin-bottom: 15px;"></i><p>Start typing to search for emergency guides.</p><p class="translation">(Mangrugi nga ag-type tapno agbiruk ti bayabay para iti Saan nga Mapakpakadaan a Pasamak.)</p></div>';
+          return;
+        }
+
+        emergencies.forEach(emergency => {
+          const matchesTitle = emergency.title.toLowerCase().includes(lowerFilter) ||
+                              emergency.titleTranslation.toLowerCase().includes(lowerFilter);
+          const matchesKeywords = emergency.keywords.some(k => k.toLowerCase().includes(lowerFilter));
+          const matchesSteps = emergency.steps.some(step =>
+                step.text.toLowerCase().includes(lowerFilter) ||
+                step.translation.toLowerCase().includes(lowerFilter)
+          );
+          
+          if (!matchesTitle && !matchesKeywords && !matchesSteps) return;
+
+          foundAny = true;
+          const card = document.createElement('div');
+          card.className = 'emergency-card';
+
+          const title = document.createElement('h3');
+          title.innerHTML = `
+            ${emergency.title} <span class="translation">${emergency.titleTranslation}</span>
+            <span><i class="fas fa-chevron-down"></i></span>
+          `;
+
+          const stepsDiv = document.createElement('div');
+          stepsDiv.className = 'emergency-steps';
+
+          const ol = document.createElement('ol');
+          emergency.steps.forEach((step, index) => {
+            const li = document.createElement('li');
+            li.innerHTML = `
+              <span class="step-text">${step.text}</span>
+              <span class="step-translation">${step.translation}</span>
+            `;
+            ol.appendChild(li);
+          });
+
+          stepsDiv.appendChild(ol);
+          card.appendChild(title);
+          card.appendChild(stepsDiv);
+          emergencyList.appendChild(card);
+        });
+
+        if (!foundAny && lowerFilter.length >= 2) {
+          emergencyList.innerHTML = '<div class="text-center" style="padding: 40px; color: #666;"><i class="fas fa-exclamation-circle" style="font-size: 2rem; margin-bottom: 15px;"></i><p>No emergencies found matching your search.</p><p class="translation">(Awan ti emerhensya a kapada ti inaramid mo a panagbiruk.)</p></div>';
+        }
+      }
+
+      emergencySearch.addEventListener('input', () => {
+        renderEmergencies(emergencySearch.value);
+      });
+
+      renderEmergencies();
+    }
+
+    // === SIMPLE WORKING Emergency Hotlines Bar ===
+    function renderEmergencyContacts() {
+      const hotlines = [
+        { name: 'FNLGHTC', number: '0966-612-2623' },
+        { name: 'FNLGHTC No. 2', number: '0919-328-1763' },
+        { name: 'MHO', number: '0905-799-2922' },
+        { name: 'MPS (Police)', number: '0998-598-7730' }
+      ];
+
+      const hotlinesContentDiv = document.getElementById('hotlinesContent');
+      const emergencyHotlinesToggle = document.getElementById('emergencyHotlinesToggle');
+
+      if (!hotlinesContentDiv || !emergencyHotlinesToggle) return;
+
+      // Clear existing content
+      hotlinesContentDiv.innerHTML = '';
+      
+      // Add hotline items
+      hotlines.forEach(contact => {
+        const contactDiv = document.createElement('div');
+        contactDiv.className = 'contact-item';
+        
+        contactDiv.innerHTML = `
+          <strong>${contact.name}</strong>
+          <a href="tel:${contact.number}">${contact.number}</a>
+          <div class="contact-translation">(Tawagan ti ${contact.name})</div>
+        `;
+        
+        hotlinesContentDiv.appendChild(contactDiv);
+      });
+
+      // Simple toggle function
+      let isOpen = false;
+      
+      emergencyHotlinesToggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        if (!isOpen) {
+          // Open the hotlines
+          hotlinesContentDiv.classList.add('open');
+          emergencyHotlinesToggle.setAttribute('aria-expanded', 'true');
+          // Rotate chevron
+          this.querySelector('.fa-chevron-down').style.transform = 'rotate(180deg)';
+          document.body.classList.add('footer-expanded');
+          isOpen = true;
+        } else {
+          // Close the hotlines
+          hotlinesContentDiv.classList.remove('open');
+          emergencyHotlinesToggle.setAttribute('aria-expanded', 'false');
+          // Reset chevron
+          this.querySelector('.fa-chevron-down').style.transform = 'rotate(0deg)';
+          document.body.classList.remove('footer-expanded');
+          isOpen = false;
+        }
+      });
+
+      // Initialize as closed
+      hotlinesContentDiv.classList.remove('open');
+      emergencyHotlinesToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    // Make sure the function is called on load
+    document.addEventListener('DOMContentLoaded', function() {
+      // ... other initialization code ...
+      renderEmergencyContacts();
+    });
+  </script>
+</body>
+</html>
