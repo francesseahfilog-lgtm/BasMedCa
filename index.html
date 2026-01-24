@@ -3,27 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-<!-- PWA Manifest -->
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="/BasMedCa/manifest.json">
 
 <!-- iOS Support -->
-<link rel="apple-touch-icon" href="logo.png">
-<link rel="apple-touch-startup-image" href="logo.png">
+<link rel="apple-touch-icon" href="/BasMedCa/logo.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BasMedCa">
 
-<!-- Android/Chrome -->
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="application-name" content="BasMedCa">
-
-<!-- Theme Color for PWA -->
+<!-- Theme Color -->
 <meta name="theme-color" content="#0077b6">
-
-<!-- For Microsoft Edge -->
-<meta name="msapplication-TileColor" content="#0077b6">
-<meta name="msapplication-TileImage" content="logo.png">
-<meta name="msapplication-config" content="none">
   <title>BasMedCa - Basic Medical Care</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
@@ -2082,82 +2071,48 @@ function initAlarms() {
       // ... other initialization code ...
       renderEmergencyContacts();
     });
- const CACHE_NAME = 'basmedca-v1.0';
-const urlsToCache = [
-  './',
-  './index.html',
-  './manifest.json',
-  './logo.png',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
-];
+// ===========================
+// PWA Service Worker Registration
+// ===========================
 
-// Install Service Worker
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => {
-        console.log('[ServiceWorker] Opened cache');
-        return cache.addAll(urlsToCache);
-      })
-      .then(() => self.skipWaiting())
-  );
-});
+// Check if we're on GitHub Pages
+const isGitHubPages = window.location.hostname.includes('github.io');
 
-// Activate and clean up old caches
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(cacheNames => {
-      return Promise.all(
-        cacheNames.map(cacheName => {
-          if (cacheName !== CACHE_NAME) {
-            console.log('[ServiceWorker] Removing old cache:', cacheName);
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
-  );
-});
+// Register Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    // Use correct path for GitHub Pages
+    const swPath = isGitHubPages ? '/BasMedCa/service-worker.js' : '/service-worker.js';
+    
+    navigator.serviceWorker.register(swPath, {
+      scope: isGitHubPages ? '/BasMedCa/' : '/'
+    })
+    .then(function(registration) {
+      console.log('ServiceWorker registration successful with scope: ', registration.scope);
+      
+      // Check if app is already installed
+      if (window.matchMedia('(display-mode: standalone)').matches) {
+        console.log('App is running in standalone mode');
+        document.body.classList.add('pwa-installed');
+      }
+    })
+    .catch(function(err) {
+      console.log('ServiceWorker registration failed: ', err);
+    });
+  });
+}
 
-// Fetch strategy: Cache first, then network
-self.addEventListener('fetch', event => {
-  // Skip cross-origin requests
-  if (!event.request.url.startsWith(self.location.origin)) {
-    return;
+// Auto-redirect if user visits wrong GitHub Pages URL
+if (isGitHubPages && !window.location.pathname.includes('/BasMedCa/')) {
+  const currentPath = window.location.pathname;
+  if (currentPath === '/' || currentPath === '/BasMedCa') {
+    window.location.href = '/BasMedCa/';
   }
-  
-  event.respondWith(
-    caches.match(event.request)
-      .then(response => {
-        if (response) {
-          return response;
-        }
-        
-        // Clone the request
-        const fetchRequest = event.request.clone();
-        
-        return fetch(fetchRequest).then(response => {
-          // Check if valid response
-          if (!response || response.status !== 200 || response.type !== 'basic') {
-            return response;
-          }
-          
-          // Clone the response
-          const responseToCache = response.clone();
-          
-          caches.open(CACHE_NAME)
-            .then(cache => {
-              cache.put(event.request, responseToCache);
-            });
-            
-          return response;
-        });
-      })
-  );
-});
+}
   </script>
 </body>
 
 </html>
+
 
 
