@@ -1,47 +1,25 @@
 const CACHE_NAME = 'basmedca-v1.0';
+const APP_PREFIX = '/BasMedCa';
+
 const urlsToCache = [
-  './',
-  './index.html',
-  './manifest.json',
-  './logo.png',
+  `${APP_PREFIX}/`,
+  `${APP_PREFIX}/index.html`,
+  `${APP_PREFIX}/manifest.json`,
+  `${APP_PREFIX}/logo.png`,
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
 ];
 
-// Install Service Worker
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => {
-        console.log('[ServiceWorker] Opened cache');
+        console.log('[ServiceWorker] Caching app shell');
         return cache.addAll(urlsToCache);
       })
-      .then(() => self.skipWaiting())
   );
 });
 
-// Activate and clean up old caches
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(cacheNames => {
-      return Promise.all(
-        cacheNames.map(cacheName => {
-          if (cacheName !== CACHE_NAME) {
-            console.log('[ServiceWorker] Removing old cache:', cacheName);
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
-  );
-});
-
-// Fetch strategy: Cache first, then network
 self.addEventListener('fetch', event => {
-  // Skip cross-origin requests
-  if (!event.request.url.startsWith(self.location.origin)) {
-    return;
-  }
-  
   event.respondWith(
     caches.match(event.request)
       .then(response => {
@@ -54,7 +32,7 @@ self.addEventListener('fetch', event => {
         
         return fetch(fetchRequest).then(response => {
           // Check if valid response
-          if (!response || response.status !== 200 || response.type !== 'basic') {
+          if(!response || response.status !== 200 || response.type !== 'basic') {
             return response;
           }
           
@@ -65,6 +43,12 @@ self.addEventListener('fetch', event => {
             .then(cache => {
               cache.put(event.request, responseToCache);
             });
+            
+          return response;
+        });
+      })
+  );
+});
             
           return response;
         });
