@@ -690,6 +690,25 @@
       border-bottom: none;
     }
     
+    .contact-email {
+      background-color: #e0f2f7;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    
+    .contact-email a {
+      color: #0077b6;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+    
+    .contact-email a:hover {
+      text-decoration: underline;
+    }
+    
     /* Emergency Hotlines Bar - SIMPLIFIED VERSION */
     .emergency-contacts {
       background-color: #0077b6;
@@ -1253,12 +1272,12 @@
         
         <div class="mission-vision-container">
           <p class="mission-vision">
-            <strong>Mission:</strong> Our Vision. 
-            <span class="translation">(Ti Misyon: Ti Panagrugim.)</span>
+            <strong>Mission:</strong> To provide accessible basic medical information and tools for everyone. 
+            <span class="translation">(Ti Misyon: Mangipaay ti madanon a basic medical information ken ramit para iti amin.)</span>
           </p>
           <p class="mission-vision">
-            <strong>Vision:</strong> Our Mission. 
-            <span class="translation">(Ti Panagdangad: Ti Misyon.)</span>
+            <strong>Vision:</strong> A world where everyone has access to basic healthcare knowledge. 
+            <span class="translation">(Ti Panagdangad: Ti lubong a pagyanan ti amin ket adda access iti basic healthcare knowledge.)</span>
           </p>
         </div>
         
@@ -1408,7 +1427,7 @@
         <h3>Our Purpose</h3>
         <p class="translation">(Ti Panggep Mi)</p>
         <p>BasMedCa aims to provide basic medical care assistance through digital tools. Our goal is to empower individuals to manage their health more effectively by offering features like medicine reminders, a medical dictionary, and an emergency guide.</p>
-        <p class="translation">(Mangaim ti BasMedCa a mangipresenta ti basic medical care assistance babaen ti digital tools. Ti pakpakda mi ket a mangpasingked iti tao a manage ti kinasigudda a naimbag babaen ti panagoFFER ti features a kas medicine reminders, a medical dictionary, ken emergency guide.)</p>
+        <p class="translation">(Mangit-ited ti BasMedCa a mangipaay ti basic medical care assistance babaen ti digital tools. Ti panggep mi ket a mangpadur-as iti tao a mangtaripato iti salun-atda a naimbag babaen ti panangipaay ti features a kas medicine reminders, a medical dictionary, ken emergency guide.)</p>
 
         <h3>The Developers</h3>
         <p class="translation">(Dagiti Nangaramid)</p>
@@ -1420,13 +1439,16 @@
           <p><strong>Giselah Mariam A. Ricafrente</strong></p>
         </div>
         
-        <h3>Version Information</h3>
-        <p class="translation">(Impormasyon ti Version)</p>
-        <div class="developer-info">
-          <p><strong>Current Version:</strong> <span id="appVersion">1.0.0</span></p>
-          <p><strong>Last Updated:</strong> <span id="lastUpdated">April 2024</span></p>
-          <p><strong>Updates:</strong> App updates automatically when online</p>
-          <p class="translation"><strong>(Automatic Updates:)</strong> Ag-update ti app no adda internet</p>
+        <h3>Contact Us</h3>
+        <p class="translation">(Makipag-iterate Kamin)</p>
+        <div class="contact-email">
+          <p><strong>Email us at:</strong></p>
+          <p>
+            <a href="mailto:basmedca2024@gmail.com?subject=BasMedCa%20Inquiry&body=Hello%20BasMedCa%20Team,">
+              <i class="fas fa-envelope"></i> basmedca2024@gmail.com
+            </a>
+          </p>
+          <p class="translation">(I-email kami iti: basmedca2024@gmail.com)</p>
         </div>
         
         <button id="exitAboutBtn" class="btn-secondary">
@@ -1472,9 +1494,6 @@
     // ===========================
     // APP CONFIGURATION
     // ===========================
-    const APP_VERSION = '1.0.0';
-    const APP_LAST_UPDATED = 'April 2024';
-    
     let alarms = JSON.parse(localStorage.getItem('mediCareAlarms')) || [];
     let currentAlarmActive = false;
     let currentAlarmSoundInterval = null;
@@ -1488,6 +1507,39 @@
       isAndroid: /Android/i.test(navigator.userAgent),
       isStandalone: window.matchMedia('(display-mode: standalone)').matches || 
                    window.navigator.standalone === true
+    };
+    
+    // Enhanced installation detection
+    const installationMethods = {
+      isInstalled: function() {
+        // Check multiple methods for better cross-platform detection
+        const methods = [
+          // Method 1: Display mode (standard)
+          window.matchMedia('(display-mode: standalone)').matches,
+          
+          // Method 2: iOS standalone mode
+          window.navigator.standalone === true,
+          
+          // Method 3: Check for presence of beforeinstallprompt event handler
+          // If beforeinstallprompt was fired but app was installed, it won't fire again
+          localStorage.getItem('pwaInstalled') === 'true',
+          
+          // Method 4: Check for service worker scope
+          // This is more reliable for desktop installations
+          this.isServiceWorkerControlled()
+        ];
+        
+        // Return true if any method indicates installation
+        return methods.some(method => method === true);
+      },
+      
+      isServiceWorkerControlled: function() {
+        return navigator.serviceWorker && navigator.serviceWorker.controller;
+      },
+      
+      markAsInstalled: function() {
+        localStorage.setItem('pwaInstalled', 'true');
+      }
     };
     
     // DOM Elements
@@ -1504,10 +1556,6 @@
     function init() {
       showPage('hero');
       
-      // Set version info
-      document.getElementById('appVersion').textContent = APP_VERSION;
-      document.getElementById('lastUpdated').textContent = APP_LAST_UPDATED;
-      
       // Load and schedule alarms
       alarms.forEach(alarm => {
         if (alarm.active) {
@@ -1522,9 +1570,9 @@
       renderEmergencyContacts();
       
       // Check if app is already installed
-      if (isAppInstalled()) {
+      if (installationMethods.isInstalled()) {
         document.body.classList.add('pwa-installed');
-        console.log('App is already installed');
+        document.getElementById('installPWAButton').style.display = 'none';
       }
     }
     
@@ -2307,7 +2355,7 @@
     }
     
     // ===========================
-    // PWA INSTALLATION SYSTEM
+    // PWA INSTALLATION SYSTEM - IMPROVED
     // ===========================
     function initPWA() {
       // Register Service Worker
@@ -2344,20 +2392,23 @@
         e.preventDefault();
         deferredPrompt = e;
         
-        // Show install button
-        document.getElementById('installPWAButton').style.display = 'flex';
+        // Only show install button if not already installed
+        if (!installationMethods.isInstalled()) {
+          document.getElementById('installPWAButton').style.display = 'flex';
+        }
       });
       
       // Listen for appinstalled event
       window.addEventListener('appinstalled', () => {
         console.log('App was installed');
+        installationMethods.markAsInstalled();
         document.getElementById('installPWAButton').style.display = 'none';
         document.body.classList.add('pwa-installed');
         showNotification('BasMedCa installed successfully!', '(Na-install ti BasMedCa!)', 'success');
       });
       
       // Check on load if already installed
-      if (isAppInstalled()) {
+      if (installationMethods.isInstalled()) {
         document.getElementById('installPWAButton').style.display = 'none';
         document.body.classList.add('pwa-installed');
       }
@@ -2376,6 +2427,7 @@
       deferredPrompt.userChoice.then((choiceResult) => {
         if (choiceResult.outcome === 'accepted') {
           console.log('User accepted the PWA installation');
+          installationMethods.markAsInstalled();
           showNotification('Installing BasMedCa...', '(Ag-install ti BasMedCa...)', 'info');
         } else {
           console.log('User dismissed the PWA installation');
@@ -2385,16 +2437,21 @@
       });
     }
     
-    function isAppInstalled() {
-      return window.matchMedia('(display-mode: standalone)').matches || 
-             window.navigator.standalone === true;
-    }
-    
     function checkInstallStatus() {
-      if (isAppInstalled()) {
-        showNotification('BasMedCa is already installed!', '(Na-installen ti BasMedCa!)', 'success');
+      const isInstalled = installationMethods.isInstalled();
+      
+      if (isInstalled) {
+        showNotification(
+          'BasMedCa is already installed!', 
+          '(Na-installen ti BasMedCa!)', 
+          'success'
+        );
       } else {
-        showNotification('Not installed yet. Use the Install button below.', '(Saan pay na-install. Usaren ti Install button dita baba.)', 'info');
+        showNotification(
+          'Not installed yet. Use the Install button below.', 
+          '(Saan pay na-install. Usaren ti Install button dita baba.)', 
+          'info'
+        );
         
         // Show install button if available
         const installButton = document.getElementById('installPWAButton');
@@ -2403,6 +2460,15 @@
           installButton.scrollIntoView({ behavior: 'smooth' });
         }
       }
+      
+      // Also log detailed information for debugging
+      console.log('Installation status check:', {
+        displayMode: window.matchMedia('(display-mode: standalone)').matches,
+        standalone: window.navigator.standalone,
+        serviceWorkerControlled: installationMethods.isServiceWorkerControlled(),
+        localStorageFlag: localStorage.getItem('pwaInstalled'),
+        deferredPrompt: !!deferredPrompt
+      });
     }
     
     function updateApp() {
