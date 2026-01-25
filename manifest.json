@@ -2,7 +2,7 @@
   "name": "BasMedCa",
   "short_name": "BasMedCa",
   "description": "Your Personal Health Companion",
-  "start_url": "./index.html",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#0077b6",
   "theme_color": "#0077b6",
@@ -21,54 +21,5 @@
   ],
   "scope": "./",
   "lang": "en",
-  "categories": ["health", "medical", "productivity"],
-  "shortcuts": [
-    {
-      "name": "Medicine Alarms",
-      "short_name": "Alarms",
-      "description": "Set medicine reminders",
-      "url": "./index.html?feature=alarms"
-    },
-    {
-      "name": "Medicine Dictionary",
-      "short_name": "Dictionary",
-      "description": "Look up medicine information",
-      "url": "./index.html?feature=dictionary"
-    }
-  ]
-}{
-  "name": "BasMedCa - Basic Medical Care",
-  "short_name": "BasMedCa",
-  "description": "Your Personal Health Companion with medicine alarms, dictionary, and emergency guide",
-  "start_url": "/BasMedCa/",
-  "scope": "/BasMedCa/",
-  "display": "standalone",
-  "background_color": "#f8f9fa",
-  "theme_color": "#0077b6",
-  "orientation": "portrait",
-  "icons": [
-    {
-      "src": "logo.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "logo.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "logo.png",
-      "sizes": "180x180",
-      "type": "image/png"
-    },
-    {
-      "src": "logo.png",
-      "sizes": "144x144",
-      "type": "image/png"
-    }
-  ],
-  "categories": ["health", "medical", "productivity"],
-  "lang": "en",
-  "dir": "ltr"
+  "categories": ["health", "medical", "productivity"]
 }
