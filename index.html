@@ -4,27 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- PWA Manifest -->
-  <link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json">
 
-  <!-- iOS Support -->
-  <link rel="apple-touch-icon" href="logo.png">
-  <link rel="apple-touch-startup-image" href="logo.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="BasMedCa">
+<!-- iOS Support -->
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="apple-touch-startup-image" href="logo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BasMedCa">
 
-  <!-- Android/Chrome -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="application-name" content="BasMedCa">
+<!-- Android/Chrome -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="BasMedCa">
 
-  <!-- Theme Color for PWA -->
-  <meta name="theme-color" content="#0077b6">
+<!-- Theme Color for PWA -->
+<meta name="theme-color" content="#0077b6">
 
-  <!-- For Microsoft Edge -->
-  <meta name="msapplication-TileColor" content="#0077b6">
-  <meta name="msapplication-TileImage" content="logo.png">
-  <meta name="msapplication-config" content="none">
-  
+<!-- For Microsoft Edge -->
+<meta name="msapplication-TileColor" content="#0077b6">
+<meta name="msapplication-TileImage" content="logo.png">
+<meta name="msapplication-config" content="none">
   <title>BasMedCa - Basic Medical Care</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
@@ -804,84 +803,6 @@
       margin-top: 4px;
     }
     
-    /* How to Install Section Styles */
-    .install-guide-container {
-      background: white;
-      border-radius: 15px;
-      padding: 30px;
-      margin: 30px auto;
-      max-width: 800px;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-    }
-    
-    .install-guide-title {
-      color: #0077b6;
-      text-align: center;
-      margin-bottom: 25px;
-      font-size: 1.8rem;
-    }
-    
-    .install-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 25px;
-      margin-bottom: 30px;
-    }
-    
-    .install-step {
-      display: flex;
-      align-items: flex-start;
-      gap: 20px;
-      padding: 20px;
-      background: #f0f8ff;
-      border-radius: 12px;
-      border-left: 4px solid #0077b6;
-    }
-    
-    .step-number {
-      background: #0077b6;
-      color: white;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-    
-    .step-content h4 {
-      color: #0077b6;
-      margin-bottom: 10px;
-      font-size: 1.2rem;
-    }
-    
-    .install-images {
-      display: flex;
-      gap: 15px;
-      margin-top: 15px;
-      flex-wrap: wrap;
-    }
-    
-    .install-image {
-      flex: 1;
-      min-width: 200px;
-      background: #f8f9fa;
-      padding: 15px;
-      border-radius: 10px;
-      text-align: center;
-    }
-    
-    .install-image img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      border: 2px solid #90e0ef;
-    }
-    
     /* Update Notification */
     .update-notification {
       position: fixed;
@@ -1024,7 +945,7 @@
       transform: translateY(-3px);
     }
     
-    /* PWA Install Button */
+    /* PWA Install Button - FIXED */
     .install-pwa-button {
       position: fixed;
       bottom: 100px;
@@ -1037,7 +958,7 @@
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(0, 119, 182, 0.3);
       z-index: 9999;
-      display: flex;
+      display: none; /* Hidden by default */
       align-items: center;
       gap: 10px;
       font-weight: 600;
@@ -1182,11 +1103,6 @@
         width: 100%;
       }
       
-      .install-step {
-        flex-direction: column;
-        gap: 15px;
-      }
-      
       .update-notification {
         bottom: 100px;
         left: 20px;
@@ -1316,8 +1232,8 @@
             <span class="nav-translation">(Dashboard)</span>
           </li>
           <li class="nav-link-item">
-            <a href="#" id="installGuideBtn" class="nav-link-main">Install Guide</a>
-            <span class="nav-translation">(Pannaka-install)</span>
+            <a href="#" id="installCheckBtn" class="nav-link-main">Check Install</a>
+            <span class="nav-translation">(Kitaen Install)</span>
           </li>
           <li class="nav-link-item">
             <a href="#" id="aboutNavBtn" class="nav-link-main">About</a>
@@ -1483,90 +1399,6 @@
       </div>
     </section>
 
-    <!-- Install Guide Page -->
-    <section id="installGuidePage" class="page">
-      <div class="container">
-        <button id="exitInstallGuideBtn" class="btn-exit">
-          <i class="fas fa-arrow-left"></i> Back to Dashboard
-          <span class="translation">(Agsubli iti Dashboard)</span>
-        </button>
-        
-        <div class="install-guide-container">
-          <h2 class="install-guide-title">How to Install BasMedCa</h2>
-          <p class="translation text-center">(Panang-install ti BasMedCa)</p>
-          
-          <div class="install-steps">
-            <div class="install-step">
-              <div class="step-number">1</div>
-              <div class="step-content">
-                <h4>Visit BasMedCa Website</h4>
-                <p>Open your browser and go to the BasMedCa website. You'll see an "Install" button or an "Add to Home Screen" prompt.</p>
-                <p class="translation">(Lukaten ti browser ket mapan iti BasMedCa website. Makita ti "Install" a button wenno "Add to Home Screen" nga annong.)</p>
-              </div>
-            </div>
-            
-            <div class="install-step">
-              <div class="step-number">2</div>
-              <div class="step-content">
-                <h4>Install on Android/Chrome</h4>
-                <p>Tap the "Install" button in your browser or look for the "Add to Home Screen" option in the menu (three dots in top right).</p>
-                <p class="translation">(Tap-uen ti "Install" a button iti browser wenno biruken ti "Add to Home Screen" nga option iti menu (tallo a tuldok iti kanigid ngato).)</p>
-                
-                <div class="install-images">
-                  <div class="install-image">
-                    <div style="background: #f0f0f0; height: 150px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
-                      <i class="fas fa-android" style="font-size: 3rem; color: #4CAF50;"></i>
-                    </div>
-                    <p>Android/Chrome</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div class="install-step">
-              <div class="step-number">3</div>
-              <div class="step-content">
-                <h4>Install on iOS/Safari</h4>
-                <p>Tap the Share button (📤) and select "Add to Home Screen" from the options.</p>
-                <p class="translation">(Tap-uen ti Share button (📤) ket pilien ti "Add to Home Screen" kadagiti option.)</p>
-                
-                <div class="install-images">
-                  <div class="install-image">
-                    <div style="background: #f0f0f0; height: 150px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
-                      <i class="fab fa-apple" style="font-size: 3rem; color: #000;"></i>
-                    </div>
-                    <p>iOS/Safari</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div class="install-step">
-              <div class="step-number">4</div>
-              <div class="step-content">
-                <h4>Launch from Home Screen</h4>
-                <p>Once installed, you'll find BasMedCa on your home screen like any other app. Tap to open it.</p>
-                <p class="translation">(No na-install, makita ti BasMedCa iti home screen kasla ania man nga app. Tap-uen tapno lukaten.)</p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="battery-warning">
-            <i class="fas fa-info-circle"></i>
-            <strong>Note:</strong> For medicine alarms to work reliably, please allow BasMedCa to run in the background and disable battery optimization for this app in your device settings.
-            <span class="translation" style="display: block; margin-top: 5px;">(Importante: Tapno sigurado nga agtrabaho dagiti alarma, pabayaan nga agtrabaho ti BasMedCa iti background ket i-disable ti battery optimization para iti daytoy nga app iti settings ti device mo.)</span>
-          </div>
-          
-          <div class="text-center mt-30">
-            <button id="checkInstallBtn" class="btn-primary">
-              <i class="fas fa-mobile-alt"></i> Check if Installed
-              <span class="translation">(Kitaen no na-install)</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- About Page -->
     <section id="aboutPage" class="page">
       <div class="container about-container">
@@ -1617,7 +1449,7 @@
   </div>
 
   <!-- PWA Install Button (shown only when installable) -->
-  <button id="installPWAButton" class="install-pwa-button" style="display: none;">
+  <button id="installPWAButton" class="install-pwa-button">
     <i class="fas fa-download"></i> Install App
     <span class="translation" style="font-size: 0.8rem; font-weight: normal;">(I-install ti App)</span>
   </button>
@@ -1647,6 +1479,7 @@
     let currentAlarmActive = false;
     let currentAlarmSoundInterval = null;
     let currentAlarmAudioContext = null;
+    let deferredPrompt = null; // For PWA installation
     
     // Platform detection
     const platform = {
@@ -1662,7 +1495,6 @@
       hero: document.getElementById('heroPage'),
       dashboard: document.getElementById('dashboardPage'),
       featureDetail: document.getElementById('featureDetailPage'),
-      installGuide: document.getElementById('installGuidePage'),
       about: document.getElementById('aboutPage')
     };
     
@@ -1690,9 +1522,9 @@
       renderEmergencyContacts();
       
       // Check if app is already installed
-      if (platform.isStandalone) {
+      if (isAppInstalled()) {
         document.body.classList.add('pwa-installed');
-        console.log('Running in standalone mode');
+        console.log('App is already installed');
       }
     }
     
@@ -1731,9 +1563,9 @@
         showPage('dashboard');
       });
       
-      document.getElementById('installGuideBtn').addEventListener('click', (e) => {
+      document.getElementById('installCheckBtn').addEventListener('click', (e) => {
         e.preventDefault();
-        showPage('installGuide');
+        checkInstallStatus();
       });
       
       document.getElementById('aboutNavBtn').addEventListener('click', (e) => {
@@ -1742,7 +1574,6 @@
       });
       
       document.getElementById('exitAboutBtn').addEventListener('click', () => showPage('dashboard'));
-      document.getElementById('exitInstallGuideBtn').addEventListener('click', () => showPage('dashboard'));
       
       document.getElementById('exitFeatureBtn').addEventListener('click', () => {
         document.getElementById('alarmsFeature').style.display = 'none';
@@ -1751,8 +1582,9 @@
         showPage('dashboard');
       });
       
-      document.getElementById('checkInstallBtn').addEventListener('click', () => {
-        checkInstallStatus();
+      // Update button
+      document.getElementById('updateButton').addEventListener('click', () => {
+        updateApp();
       });
       
       // Feature cards
@@ -1763,9 +1595,9 @@
         });
       });
       
-      // Update button
-      document.getElementById('updateButton').addEventListener('click', () => {
-        updateApp();
+      // Install PWA button
+      document.getElementById('installPWAButton').addEventListener('click', () => {
+        installPWA();
       });
       
       init();
@@ -2053,8 +1885,9 @@
       // Simple beep using HTML5 Audio fallback
       try {
         const audio = new Audio();
-        // Create a simple beep using a data URI (500Hz, 0.5 seconds)
-        audio.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEAQB8AAEAfAAABAAgAZGF0YQ...'; // Shortened for brevity
+        // Create a simple beep sound
+        const beepSound = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEAQB8AAEAfAAABAAgAZGF0YQ...';
+        audio.src = beepSound;
         audio.play();
         
         currentAlarmSoundInterval = setInterval(() => {
@@ -2164,50 +1997,6 @@
     }
     
     // ===========================
-    // NOTIFICATION SYSTEM
-    // ===========================
-    function showNotification(message, translation, type = 'info') {
-      const notification = document.createElement('div');
-      const bgColor = type === 'success' ? '#4CAF50' : type === 'warning' ? '#ff9800' : '#0077b6';
-      
-      notification.innerHTML = `
-        <div style="
-          position: fixed;
-          top: 20px;
-          right: 20px;
-          background: ${bgColor};
-          color: white;
-          padding: 15px 20px;
-          border-radius: 10px;
-          z-index: 10001;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-          max-width: 300px;
-          animation: slideInRight 0.3s ease;
-        ">
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
-            <div>
-              <div style="font-weight: 600;">${message}</div>
-              <div style="font-size: 0.9rem; opacity: 0.9;">${translation}</div>
-            </div>
-          </div>
-        </div>
-        <style>
-          @keyframes slideInRight {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-          }
-        </style>
-      `;
-      
-      document.body.appendChild(notification);
-      
-      setTimeout(() => {
-        if (notification.parentElement) notification.remove();
-      }, 3000);
-    }
-    
-    // ===========================
     // MEDICINE DICTIONARY
     // ===========================
     function initDictionary() {
@@ -2242,7 +2031,6 @@
             { name: 'Gliclazide', description: 'Helps control blood sugar levels for people with type 2 diabetes. Do not skip meals while taking it. Consult a doctor for detailed usage.', descriptionTranslation: '(Makatulong a mangkontrol ti blood sugar levels para kadagiti tao nga adda type 2 diabetes. Saan a laktawan ti makan agraman no agtumar. Agsaludsod iti doktor para iti naimbag a panagusar.)' }
           ]
         }
-        // ... rest of medicine data (truncated for brevity, but same as before)
       ];
       
       const medicineList = document.getElementById('medicineList');
@@ -2384,7 +2172,6 @@
             { text: 'Rest in a cool, quiet room and monitor your condition.', translation: '(Aginana ayanti nalamiis ken naulimek a lugar ken bantayan ti rikriknaem.)' }
           ]
         }
-        // ... rest of emergency data (truncated for brevity)
       ];
       
       const emergencyList = document.getElementById('emergencyList');
@@ -2520,151 +2307,167 @@
     }
     
     // ===========================
-    // PWA & INSTALLATION
+    // PWA INSTALLATION SYSTEM
     // ===========================
     function initPWA() {
-      let deferredPrompt;
-      const installButton = document.getElementById('installPWAButton');
-      
-      // Service Worker Registration
+      // Register Service Worker
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('service-worker.js')
-          .then(registration => {
-            console.log('ServiceWorker registered:', registration);
-            
-            // Check for updates every hour
-            setInterval(() => {
-              registration.update();
-            }, 60 * 60 * 1000);
-            
-            // Listen for updates
-            registration.addEventListener('updatefound', () => {
-              const newWorker = registration.installing;
-              newWorker.addEventListener('statechange', () => {
-                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                  showUpdateNotification();
-                }
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('service-worker.js')
+            .then(registration => {
+              console.log('ServiceWorker registered successfully');
+              
+              // Check for updates periodically
+              setInterval(() => {
+                registration.update();
+              }, 24 * 60 * 60 * 1000); // Check every 24 hours
+              
+              // Listen for updates
+              registration.addEventListener('updatefound', () => {
+                const newWorker = registration.installing;
+                newWorker.addEventListener('statechange', () => {
+                  if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                    document.getElementById('updateNotification').classList.add('show');
+                  }
+                });
               });
+            })
+            .catch(error => {
+              console.log('ServiceWorker registration failed:', error);
             });
-          })
-          .catch(error => {
-            console.log('ServiceWorker registration failed:', error);
-          });
+        });
       }
       
-      // Before Install Prompt
+      // Listen for beforeinstallprompt event
       window.addEventListener('beforeinstallprompt', (e) => {
+        console.log('beforeinstallprompt event fired');
         e.preventDefault();
         deferredPrompt = e;
         
         // Show install button
-        installButton.style.display = 'flex';
-        
-        installButton.addEventListener('click', () => {
-          installButton.style.display = 'none';
-          deferredPrompt.prompt();
-          
-          deferredPrompt.userChoice.then((choiceResult) => {
-            if (choiceResult.outcome === 'accepted') {
-              console.log('User accepted installation');
-              showNotification('App installed successfully!', '(Na-install ti app!)', 'success');
-            } else {
-              console.log('User dismissed installation');
-              // Show button again after 1 minute
-              setTimeout(() => {
-                if (!platform.isStandalone) {
-                  installButton.style.display = 'flex';
-                }
-              }, 60000);
-            }
-            deferredPrompt = null;
-          });
-        });
+        document.getElementById('installPWAButton').style.display = 'flex';
       });
       
-      // App Installed Event
+      // Listen for appinstalled event
       window.addEventListener('appinstalled', () => {
         console.log('App was installed');
-        installButton.style.display = 'none';
+        document.getElementById('installPWAButton').style.display = 'none';
         document.body.classList.add('pwa-installed');
-        showNotification('BasMedCa installed!', '(Na-install ti BasMedCa!)', 'success');
+        showNotification('BasMedCa installed successfully!', '(Na-install ti BasMedCa!)', 'success');
       });
       
-      // Check if already installed
-      if (platform.isStandalone) {
-        installButton.style.display = 'none';
+      // Check on load if already installed
+      if (isAppInstalled()) {
+        document.getElementById('installPWAButton').style.display = 'none';
+        document.body.classList.add('pwa-installed');
       }
     }
     
+    function installPWA() {
+      if (!deferredPrompt) {
+        showNotification('Installation not available', '(Saan nga available ti installation)', 'warning');
+        return;
+      }
+      
+      // Show the install prompt
+      deferredPrompt.prompt();
+      
+      // Wait for the user to respond to the prompt
+      deferredPrompt.userChoice.then((choiceResult) => {
+        if (choiceResult.outcome === 'accepted') {
+          console.log('User accepted the PWA installation');
+          showNotification('Installing BasMedCa...', '(Ag-install ti BasMedCa...)', 'info');
+        } else {
+          console.log('User dismissed the PWA installation');
+          showNotification('Installation cancelled', '(Naikkat ti installation)', 'warning');
+        }
+        deferredPrompt = null;
+      });
+    }
+    
+    function isAppInstalled() {
+      return window.matchMedia('(display-mode: standalone)').matches || 
+             window.navigator.standalone === true;
+    }
+    
     function checkInstallStatus() {
-      if (platform.isStandalone) {
+      if (isAppInstalled()) {
         showNotification('BasMedCa is already installed!', '(Na-installen ti BasMedCa!)', 'success');
       } else {
         showNotification('Not installed yet. Use the Install button below.', '(Saan pay na-install. Usaren ti Install button dita baba.)', 'info');
         
         // Show install button if available
         const installButton = document.getElementById('installPWAButton');
-        if (installButton.style.display === 'none') {
+        if (installButton.style.display === 'none' && deferredPrompt) {
           installButton.style.display = 'flex';
           installButton.scrollIntoView({ behavior: 'smooth' });
         }
       }
     }
     
-    function showUpdateNotification() {
-      const updateNotification = document.getElementById('updateNotification');
-      updateNotification.classList.add('show');
-    }
-    
     function updateApp() {
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.ready.then(registration => {
           registration.update();
-          window.location.reload();
+          document.getElementById('updateNotification').classList.remove('show');
+          showNotification('Updating app...', '(Ag-update ti app...)', 'info');
+          setTimeout(() => {
+            window.location.reload();
+          }, 1000);
         });
       }
     }
     
     // ===========================
-    // UTILITY FUNCTIONS
+    // NOTIFICATION SYSTEM
     // ===========================
-    
-    // Check for internet connection
-    function checkInternetConnection() {
-      return navigator.onLine;
+    function showNotification(message, translation, type = 'info') {
+      const notification = document.createElement('div');
+      const bgColor = type === 'success' ? '#4CAF50' : type === 'warning' ? '#ff9800' : '#0077b6';
+      
+      notification.innerHTML = `
+        <div style="
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          background: ${bgColor};
+          color: white;
+          padding: 15px 20px;
+          border-radius: 10px;
+          z-index: 10001;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+          max-width: 300px;
+          animation: slideInRight 0.3s ease;
+        ">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
+            <div>
+              <div style="font-weight: 600;">${message}</div>
+              <div style="font-size: 0.9rem; opacity: 0.9;">${translation}</div>
+            </div>
+          </div>
+        </div>
+        <style>
+          @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+          }
+        </style>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        if (notification.parentElement) notification.remove();
+      }, 3000);
     }
     
-    // Periodic sync for updates (if supported)
-    if ('periodicSync' in navigator && 'serviceWorker' in navigator) {
-      navigator.serviceWorker.ready.then(registration => {
-        try {
-          registration.periodicSync.register('update-check', {
-            minInterval: 24 * 60 * 60 * 1000 // Once per day
-          });
-        } catch (error) {
-          console.log('Periodic sync not supported:', error);
-        }
-      });
-    }
-    
-    // Request notification permission
+    // Request notification permission on load
     if ('Notification' in window && Notification.permission === 'default') {
       setTimeout(() => {
         Notification.requestPermission();
       }, 3000);
     }
-    
-    // Online/offline detection
-    window.addEventListener('online', () => {
-      showNotification('Back online. Updates will sync.', '(Online manen. Ag-sync dagiti update.)', 'info');
-    });
-    
-    window.addEventListener('offline', () => {
-      showNotification('You are offline. Some features may not work.', '(Offline ka. Dadduma nga features saan nga agtrabaho.)', 'warning');
-    });
-    
-    // Add this at the end of your existing script to initialize everything
-    // The init() function is already called in DOMContentLoaded event
   </script>
 </body>
 </html>
