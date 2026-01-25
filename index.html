@@ -361,7 +361,7 @@
       padding-left: 5px;
     }
     
-    /* UPDATED: Medicine Alarms with Labels */
+    /* UPDATED: Medicine Alarms with Labels and Day Selection */
     .alarm-form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -372,6 +372,10 @@
     .form-group {
       display: flex;
       flex-direction: column;
+    }
+    
+    .form-group-full {
+      grid-column: 1 / -1;
     }
     
     .form-label {
@@ -425,6 +429,87 @@
     
     .alarm-btn:hover {
       background: #0096c7;
+    }
+    
+    /* Day Selection Container */
+    .days-selection-container {
+      background-color: #f0f8ff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 15px;
+      border: 1px solid #90e0ef;
+      display: none;
+    }
+    
+    .days-selection-container.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    .days-selection-title {
+      font-weight: 600;
+      color: #0077b6;
+      margin-bottom: 15px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .days-selection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+    }
+    
+    .day-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      background-color: white;
+      border: 1px solid #90e0ef;
+    }
+    
+    .day-checkbox:hover {
+      background-color: #e0f2f7;
+    }
+    
+    .day-checkbox.selected {
+      background-color: #0077b6;
+      color: white;
+      border-color: #0077b6;
+    }
+    
+    .day-checkbox input {
+      display: none;
+    }
+    
+    .day-checkbox .checkmark {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 2px solid #90e0ef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    
+    .day-checkbox.selected .checkmark {
+      background-color: white;
+      border-color: white;
+    }
+    
+    .day-checkbox.selected .checkmark::after {
+      content: '✓';
+      color: #0077b6;
+      font-weight: bold;
+    }
+    
+    .day-name {
+      font-weight: 500;
     }
     
     .alarm-list {
@@ -1135,6 +1220,10 @@
         left: 15px;
         justify-content: center;
       }
+      
+      .days-selection-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
     
     @media (max-width: 480px) {
@@ -1182,6 +1271,10 @@
       .install-pwa-button {
         font-size: 0.9rem;
         padding: 12px 20px;
+      }
+      
+      .days-selection-grid {
+        grid-template-columns: 1fr;
       }
     }
     
@@ -1337,7 +1430,7 @@
         <h2 id="featureDetailHeading" class="feature-detail-heading"></h2>
         <p id="featureDetailHeadingTranslation" class="feature-detail-translation"></p>
 
-        <!-- UPDATED: Medicine Alarms Feature with Proper Labels -->
+        <!-- UPDATED: Medicine Alarms Feature with Day Selection -->
         <div id="alarmsFeature" class="feature-section" style="display: none;">
           <div class="alarm-form-grid">
             <div class="form-group">
@@ -1373,6 +1466,19 @@
                 <i class="fas fa-bell"></i> Set Alarm
                 <span class="translation">(I-set ti Alarma)</span>
               </button>
+            </div>
+            
+            <!-- Day Selection Container -->
+            <div class="form-group-full">
+              <div id="daysSelectionContainer" class="days-selection-container">
+                <div class="days-selection-title">
+                  Select Days
+                  <span class="label-translation">(Pilian Dagiti Aldaw)</span>
+                </div>
+                <div id="daysSelectionGrid" class="days-selection-grid">
+                  <!-- Days will be populated by JavaScript -->
+                </div>
+              </div>
             </div>
           </div>
           
@@ -1499,6 +1605,17 @@
     let currentAlarmSoundInterval = null;
     let currentAlarmAudioContext = null;
     let deferredPrompt = null; // For PWA installation
+    
+    // Day configuration
+    const DAYS = [
+      { id: 'sun', name: 'Sunday', short: 'Sun', translation: '(Dominggo)' },
+      { id: 'mon', name: 'Monday', short: 'Mon', translation: '(Lunes)' },
+      { id: 'tue', name: 'Tuesday', short: 'Tue', translation: '(Martes)' },
+      { id: 'wed', name: 'Wednesday', short: 'Wed', translation: '(Mierkoles)' },
+      { id: 'thu', name: 'Thursday', short: 'Thu', translation: '(Huebes)' },
+      { id: 'fri', name: 'Friday', short: 'Fri', translation: '(Biernes)' },
+      { id: 'sat', name: 'Saturday', short: 'Sat', translation: '(Sabado)' }
+    ];
     
     // Platform detection
     const platform = {
@@ -1686,12 +1803,85 @@
     }
     
     // ===========================
-    // MEDICINE ALARMS SYSTEM
+    // MEDICINE ALARMS SYSTEM WITH DAY SELECTION
     // ===========================
     function initAlarms() {
       const alarmList = document.getElementById('alarmList');
       const addAlarmBtn = document.getElementById('addAlarmBtn');
+      const frequencySelect = document.getElementById('frequency');
+      const daysSelectionContainer = document.getElementById('daysSelectionContainer');
+      const daysSelectionGrid = document.getElementById('daysSelectionGrid');
       let localAlarms = [...alarms];
+      
+      // Initialize day selection grid
+      function initDaySelection() {
+        daysSelectionGrid.innerHTML = '';
+        
+        DAYS.forEach(day => {
+          const dayElement = document.createElement('div');
+          dayElement.className = 'day-checkbox';
+          dayElement.dataset.dayId = day.id;
+          
+          dayElement.innerHTML = `
+            <div class="checkmark"></div>
+            <div class="day-name">${day.short} <span class="translation" style="font-size: 0.7rem;">${day.translation}</span></div>
+          `;
+          
+          dayElement.addEventListener('click', () => {
+            dayElement.classList.toggle('selected');
+          });
+          
+          daysSelectionGrid.appendChild(dayElement);
+        });
+        
+        // Hide day selection initially
+        daysSelectionContainer.classList.remove('active');
+      }
+      
+      // Show/hide day selection based on frequency
+      function toggleDaySelection() {
+        if (frequencySelect.value === 'custom') {
+          daysSelectionContainer.classList.add('active');
+        } else {
+          daysSelectionContainer.classList.remove('active');
+        }
+      }
+      
+      // Get selected days
+      function getSelectedDays() {
+        const selectedDays = [];
+        const selectedElements = daysSelectionContainer.querySelectorAll('.day-checkbox.selected');
+        
+        selectedElements.forEach(element => {
+          selectedDays.push(element.dataset.dayId);
+        });
+        
+        return selectedDays;
+      }
+      
+      // Format days for display
+      function formatDaysForDisplay(daysArray) {
+        if (!daysArray || daysArray.length === 0) return 'No days selected';
+        
+        const dayNames = daysArray.map(dayId => {
+          const day = DAYS.find(d => d.id === dayId);
+          return day ? day.short : dayId;
+        });
+        
+        return dayNames.join(', ');
+      }
+      
+      // Format days for display with translation
+      function formatDaysWithTranslation(daysArray) {
+        if (!daysArray || daysArray.length === 0) return '(Awan ti napili nga aldaw)';
+        
+        const dayNames = daysArray.map(dayId => {
+          const day = DAYS.find(d => d.id === dayId);
+          return day ? day.name : dayId;
+        });
+        
+        return '(' + dayNames.join(', ') + ')';
+      }
       
       function renderAlarms() {
         alarmList.innerHTML = '';
@@ -1713,6 +1903,15 @@
           const div = document.createElement('div');
           div.className = 'alarm-item';
           
+          let frequencyDisplay = formatFrequency(alarm.frequency);
+          let frequencyTranslation = formatFrequencyTranslation(alarm.frequency);
+          
+          // Add days info for custom frequency
+          if (alarm.frequency === 'custom' && alarm.days && alarm.days.length > 0) {
+            frequencyDisplay += `: ${formatDaysForDisplay(alarm.days)}`;
+            frequencyTranslation += `: ${formatDaysWithTranslation(alarm.days)}`;
+          }
+          
           div.innerHTML = `
             <div class="alarm-details">
               <div class="alarm-time">${formatTime(alarm.alarmTime)}</div>
@@ -1721,8 +1920,8 @@
                 <span class="translation">(${alarm.medicineName})</span>
               </div>
               <div class="alarm-frequency">
-                Frequency: ${formatFrequency(alarm.frequency)}
-                <span class="translation">(${formatFrequencyTranslation(alarm.frequency)})</span>
+                Frequency: ${frequencyDisplay}
+                <span class="translation">${frequencyTranslation}</span>
               </div>
             </div>
             <button class="deleteAlarmBtn" data-id="${alarm.id}" title="Delete alarm">
@@ -1770,18 +1969,23 @@
       
       function formatFrequencyTranslation(frequency) {
         const translationMap = {
-          'daily': 'Inaldaw-aldaw',
-          'weekly': 'Linawas',
-          'custom': 'Naisina a Oras'
+          'daily': '(Inaldaw-aldaw)',
+          'weekly': '(Linawas)',
+          'custom': '(Naisina a Oras)'
         };
         return translationMap[frequency] || frequency;
       }
+      
+      // Initialize day selection
+      initDaySelection();
+      
+      // Add event listener for frequency change
+      frequencySelect.addEventListener('change', toggleDaySelection);
       
       // Add alarm button event listener
       addAlarmBtn.addEventListener('click', () => {
         const medicineNameInput = document.getElementById('medicineName');
         const alarmTimeInput = document.getElementById('alarmTime');
-        const frequencySelect = document.getElementById('frequency');
         
         const medicineName = medicineNameInput.value.trim();
         const alarmTime = alarmTimeInput.value;
@@ -1792,6 +1996,15 @@
           return;
         }
         
+        // For custom frequency, check if at least one day is selected
+        if (frequency === 'custom') {
+          const selectedDays = getSelectedDays();
+          if (selectedDays.length === 0) {
+            showNotification('Please select at least one day for custom frequency.', '(Pilian ti umuna nga aldaw para iti custom frequency.)', 'warning');
+            return;
+          }
+        }
+        
         const alarm = {
           id: Date.now(),
           medicineName,
@@ -1800,6 +2013,11 @@
           active: true,
           timeoutId: null
         };
+        
+        // Add days for custom frequency
+        if (frequency === 'custom') {
+          alarm.days = getSelectedDays();
+        }
         
         localAlarms.push(alarm);
         alarms = localAlarms;
@@ -1814,15 +2032,29 @@
         alarmTimeInput.value = '';
         frequencySelect.value = 'daily';
         
+        // Reset day selection
+        daysSelectionContainer.querySelectorAll('.day-checkbox').forEach(day => {
+          day.classList.remove('selected');
+        });
+        daysSelectionContainer.classList.remove('active');
+        
         // Show success message
-        showNotification(`Alarm set for ${formatTime(alarmTime)}`, `(Na-set ti alarma para iti ${formatTime(alarmTime)})`, 'success');
+        let successMessage = `Alarm set for ${formatTime(alarmTime)}`;
+        let successTranslation = `(Na-set ti alarma para iti ${formatTime(alarmTime)})`;
+        
+        if (frequency === 'custom' && alarm.days.length > 0) {
+          successMessage += ` on ${formatDaysForDisplay(alarm.days)}`;
+          successTranslation += ` idiay ${formatDaysWithTranslation(alarm.days)}`;
+        }
+        
+        showNotification(successMessage, successTranslation, 'success');
       });
       
       renderAlarms();
     }
     
     // ===========================
-    // ALARM SCHEDULING & TRIGGERING
+    // ALARM SCHEDULING & TRIGGERING WITH DAY CHECK
     // ===========================
     function scheduleAlarm(alarm) {
       const now = new Date();
@@ -1830,9 +2062,18 @@
       let alarmTime = new Date();
       alarmTime.setHours(parseInt(hours), parseInt(minutes), 0, 0);
       
-      // If alarm time is in the past, schedule for tomorrow
-      if (alarmTime <= now) {
-        alarmTime.setDate(alarmTime.getDate() + 1);
+      // For custom frequency, find the next selected day
+      if (alarm.frequency === 'custom' && alarm.days && alarm.days.length > 0) {
+        alarmTime = getNextSelectedDay(alarmTime, alarm.days);
+      } else {
+        // For daily or weekly, if alarm time is in the past, schedule for tomorrow
+        if (alarmTime <= now) {
+          if (alarm.frequency === 'weekly') {
+            alarmTime.setDate(alarmTime.getDate() + 7);
+          } else {
+            alarmTime.setDate(alarmTime.getDate() + 1);
+          }
+        }
       }
       
       const timeUntilAlarm = alarmTime.getTime() - now.getTime();
@@ -1841,14 +2082,62 @@
       const timeoutId = setTimeout(() => {
         triggerAlarm(alarm);
         
-        // Reschedule if daily
+        // Reschedule based on frequency
         if (alarm.frequency === 'daily') {
           const updatedAlarm = { ...alarm, active: true };
           scheduleAlarm(updatedAlarm);
+        } else if (alarm.frequency === 'weekly') {
+          const updatedAlarm = { ...alarm, active: true };
+          setTimeout(() => {
+            scheduleAlarm(updatedAlarm);
+          }, 7 * 24 * 60 * 60 * 1000); // Schedule for next week
+        } else if (alarm.frequency === 'custom' && alarm.days && alarm.days.length > 0) {
+          const updatedAlarm = { ...alarm, active: true };
+          setTimeout(() => {
+            scheduleAlarm(updatedAlarm);
+          }, 24 * 60 * 60 * 1000); // Check again tomorrow
         }
       }, timeUntilAlarm);
       
       return timeoutId;
+    }
+    
+    // Helper function to get the next selected day for custom frequency
+    function getNextSelectedDay(startDate, selectedDays) {
+      const dayMap = {
+        'sun': 0,
+        'mon': 1,
+        'tue': 2,
+        'wed': 3,
+        'thu': 4,
+        'fri': 5,
+        'sat': 6
+      };
+      
+      const currentDay = startDate.getDay(); // 0 = Sunday, 1 = Monday, etc.
+      
+      // Convert selected days to their numeric values
+      const selectedDayNumbers = selectedDays.map(dayId => dayMap[dayId]);
+      
+      // Sort the selected days
+      selectedDayNumbers.sort((a, b) => a - b);
+      
+      // Find the next selected day
+      for (let i = 0; i < selectedDayNumbers.length; i++) {
+        if (selectedDayNumbers[i] > currentDay) {
+          // Found a day later this week
+          const daysToAdd = selectedDayNumbers[i] - currentDay;
+          const nextDate = new Date(startDate);
+          nextDate.setDate(startDate.getDate() + daysToAdd);
+          return nextDate;
+        }
+      }
+      
+      // If no later days this week, take the first selected day next week
+      const daysToAdd = (7 - currentDay) + selectedDayNumbers[0];
+      const nextDate = new Date(startDate);
+      nextDate.setDate(startDate.getDate() + daysToAdd);
+      return nextDate;
     }
     
     function triggerAlarm(alarm) {
