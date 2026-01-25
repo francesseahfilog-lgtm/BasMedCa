@@ -1215,6 +1215,11 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #0077b6;
     }
+
+    // Add this function to your existing script
+function contactBasMedCa() {
+  window.location.href = 'mailto:yess@gmail.com?subject=BasMedCa%20App%20Contact';
+}
   </style>
 </head>
 <body>
@@ -1428,6 +1433,39 @@
           <p><strong>Updates:</strong> App updates automatically when online</p>
           <p class="translation"><strong>(Automatic Updates:)</strong> Ag-update ti app no adda internet</p>
         </div>
+        <!-- ===== COPY AND PASTE THIS IN YOUR ABOUT PAGE ===== -->
+<!-- Add this RIGHT BEFORE the exit button in About page -->
+
+<div style="text-align: center; margin: 40px 0; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+  <h3 style="color: #0077b6; margin-bottom: 15px;">
+    <i class="fas fa-envelope"></i> Contact Us
+    <span style="display: block; font-size: 0.9rem; color: #023e8a; font-style: italic; margin-top: 5px;">
+      (Kontaken Kami)
+    </span>
+  </h3>
+  
+  <button onclick="contactBasMedCa()" 
+          style="padding: 15px 30px; 
+                 background: #0077b6; 
+                 color: white; 
+                 border: none; 
+                 border-radius: 8px; 
+                 font-size: 1.1rem; 
+                 cursor: pointer;
+                 margin: 10px 0;">
+    <i class="fas fa-paper-plane"></i> Email: yess@gmail.com
+    <span style="display: block; font-size: 0.85rem; font-style: italic; margin-top: 5px;">
+      (Email: yess@gmail.com)
+    </span>
+  </button>
+  
+  <p style="color: #666; margin-top: 10px; font-size: 0.9rem;">
+    Click button above to contact us
+    <span style="display: block; color: #023e8a; font-style: italic; font-size: 0.85rem;">
+      (Tap-uen ti button ngato tapno makikontak kami)
+    </span>
+  </p>
+</div>
         
         <button id="exitAboutBtn" class="btn-secondary">
           <i class="fas fa-arrow-left"></i> Back to Dashboard
@@ -2471,3 +2509,4 @@
   </script>
 </body>
 </html>
+
