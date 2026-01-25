@@ -1215,11 +1215,6 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #0077b6;
     }
-
-    // Add this function to your existing script
-function contactBasMedCa() {
-  window.location.href = 'mailto:yess@gmail.com?subject=BasMedCa%20App%20Contact';
-}
   </style>
 </head>
 <body>
@@ -1433,39 +1428,56 @@ function contactBasMedCa() {
           <p><strong>Updates:</strong> App updates automatically when online</p>
           <p class="translation"><strong>(Automatic Updates:)</strong> Ag-update ti app no adda internet</p>
         </div>
-        <!-- ===== COPY AND PASTE THIS IN YOUR ABOUT PAGE ===== -->
-<!-- Add this RIGHT BEFORE the exit button in About page -->
-
-<div style="text-align: center; margin: 40px 0; padding: 20px; background: #f8f9fa; border-radius: 10px;">
-  <h3 style="color: #0077b6; margin-bottom: 15px;">
-    <i class="fas fa-envelope"></i> Contact Us
-    <span style="display: block; font-size: 0.9rem; color: #023e8a; font-style: italic; margin-top: 5px;">
-      (Kontaken Kami)
-    </span>
-  </h3>
-  
-  <button onclick="contactBasMedCa()" 
-          style="padding: 15px 30px; 
-                 background: #0077b6; 
-                 color: white; 
-                 border: none; 
-                 border-radius: 8px; 
-                 font-size: 1.1rem; 
-                 cursor: pointer;
-                 margin: 10px 0;">
-    <i class="fas fa-paper-plane"></i> Email: yess@gmail.com
-    <span style="display: block; font-size: 0.85rem; font-style: italic; margin-top: 5px;">
-      (Email: yess@gmail.com)
-    </span>
-  </button>
-  
-  <p style="color: #666; margin-top: 10px; font-size: 0.9rem;">
-    Click button above to contact us
-    <span style="display: block; color: #023e8a; font-style: italic; font-size: 0.85rem;">
-      (Tap-uen ti button ngato tapno makikontak kami)
-    </span>
-  </p>
-</div>
+        
+        <!-- ============ FIXED CONTACT SECTION ============ -->
+        <div style="margin-top: 40px; padding: 25px; background: #f0f8ff; border-radius: 15px;">
+          <h3 style="color: #0077b6; margin-bottom: 20px;">
+            <i class="fas fa-envelope"></i> Contact Us
+            <span style="display: block; font-size: 1rem; color: #023e8a; margin-top: 5px;">
+              (Kontaken Kami)
+            </span>
+          </h3>
+          
+          <p style="font-size: 1.1rem; margin-bottom: 20px; color: #333;">
+            Need help or have feedback? Email us at:
+          </p>
+          
+          <div style="background: white; padding: 20px; border-radius: 10px; border: 2px solid #0077b6; margin-bottom: 25px; text-align: center;">
+            <p style="font-size: 1.5rem; font-weight: bold; color: #0077b6; margin-bottom: 10px;" id="emailDisplay">
+              yess@gmail.com
+            </p>
+            <p style="color: #666; font-size: 0.95rem;">
+              We reply within 24-48 hours
+              <span style="display: block; color: #023e8a; font-style: italic;">
+                (Sumungbat kami iti 24-48 nga oras)
+              </span>
+            </p>
+          </div>
+          
+          <button onclick="sendEmail()" style="width: 100%; padding: 18px; background: #0077b6; color: white; border: none; border-radius: 10px; font-size: 1.2rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 15px;">
+            <i class="fas fa-paper-plane"></i>
+            SEND EMAIL TO BASMEDCA
+            <span style="font-size: 0.9rem; font-weight: normal;">
+              (Ag-email iti BasMedCa)
+            </span>
+          </button>
+          
+          <div style="margin-top: 15px; display: flex; gap: 10px;">
+            <button onclick="copyEmailToClipboard()" style="flex: 1; padding: 12px; background: #90e0ef; color: #0077b6; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer;">
+              <i class="fas fa-copy"></i> Copy Email
+            </button>
+            <button onclick="openEmailApp()" style="flex: 1; padding: 12px; background: white; color: #0077b6; border: 2px solid #0077b6; border-radius: 8px; font-size: 1rem; cursor: pointer;">
+              <i class="fas fa-envelope-open"></i> Open Email App
+            </button>
+          </div>
+          
+          <p style="margin-top: 20px; font-size: 0.9rem; color: #666; text-align: center;">
+            <i class="fas fa-info-circle"></i> Clicking will open your email app
+            <span style="display: block; color: #023e8a; font-style: italic;">
+              (No tap-uen, aglukat ti email app mo)
+            </span>
+          </p>
+        </div>
         
         <button id="exitAboutBtn" class="btn-secondary">
           <i class="fas fa-arrow-left"></i> Back to Dashboard
@@ -1512,6 +1524,7 @@ function contactBasMedCa() {
     // ===========================
     const APP_VERSION = '1.0.0';
     const APP_LAST_UPDATED = 'April 2024';
+    const CONTACT_EMAIL = 'yess@gmail.com'; // Your email
     
     let alarms = JSON.parse(localStorage.getItem('mediCareAlarms')) || [];
     let currentAlarmActive = false;
@@ -1535,6 +1548,80 @@ function contactBasMedCa() {
       featureDetail: document.getElementById('featureDetailPage'),
       about: document.getElementById('aboutPage')
     };
+    
+    // ===========================
+    // FIXED EMAIL FUNCTIONS
+    // ===========================
+    
+    function sendEmail() {
+      // Method 1: Try mailto link first
+      const subject = 'BasMedCa App Feedback/Help';
+      const body = 'Hello BasMedCa Team,\n\n[Type your message here]\n\n---\nSent from BasMedCa App v' + APP_VERSION;
+      
+      // Try different methods for different platforms
+      try {
+        // Standard mailto link
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        
+        // Fallback for iOS if mailto doesn't work
+        setTimeout(() => {
+          if (platform.isIOS) {
+            showNotification('If email did not open, please copy our email and send manually.', 
+                            '(No saan nga aglukat ti email, kopyaen ti email mi ket ag-email ti bukod mo.)', 
+                            'info');
+          }
+        }, 1000);
+      } catch (error) {
+        // Fallback: Show email and instructions
+        showNotification(`Email: ${CONTACT_EMAIL} - Please copy and send manually.`, 
+                        `(Email: ${CONTACT_EMAIL} - Pangngaasi kopyaen ket ag-email ti bukod mo.)`, 
+                        'info');
+      }
+    }
+    
+    function copyEmailToClipboard() {
+      navigator.clipboard.writeText(CONTACT_EMAIL)
+        .then(() => {
+          showNotification('Email copied to clipboard!', '(Na-kopya ti email iti clipboard!)', 'success');
+        })
+        .catch(() => {
+          // Fallback for older browsers
+          const textArea = document.createElement('textarea');
+          textArea.value = CONTACT_EMAIL;
+          document.body.appendChild(textArea);
+          textArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textArea);
+          showNotification('Email copied!', '(Na-kopya ti email!)', 'success');
+        });
+    }
+    
+    function openEmailApp() {
+      // Simple mailto without body for users who prefer to type everything
+      window.location.href = `mailto:${CONTACT_EMAIL}`;
+    }
+    
+    // ===========================
+    // FIXED PWA INSTALL CHECK
+    // ===========================
+    
+    function isAppInstalled() {
+      // Multiple checks for different platforms
+      const checks = [
+        window.matchMedia('(display-mode: standalone)').matches,
+        window.navigator.standalone === true,
+        document.referrer.includes('android-app://'),
+        window.location.search.includes('utm_source=pwa')
+      ];
+      
+      // Also check if app is behaving like installed app
+      const isLikelyInstalled = 
+        !platform.isMobile || // Desktop browsers always show as not installed
+        window.location.protocol === 'file:' || // Running as file
+        localStorage.getItem('pwa_installed') === 'true'; // Manual flag
+        
+      return checks.some(check => check === true) || isLikelyInstalled;
+    }
     
     // ===========================
     // INITIALIZATION
@@ -1676,676 +1763,7 @@ function contactBasMedCa() {
     }
     
     // ===========================
-    // MEDICINE ALARMS SYSTEM
-    // ===========================
-    function initAlarms() {
-      const alarmList = document.getElementById('alarmList');
-      const addAlarmBtn = document.getElementById('addAlarmBtn');
-      let localAlarms = [...alarms];
-      
-      function renderAlarms() {
-        alarmList.innerHTML = '';
-        if (localAlarms.length === 0) {
-          alarmList.innerHTML = `
-            <div class="text-center" style="padding: 30px; color: #666;">
-              <i class="fas fa-bell-slash" style="font-size: 2rem; margin-bottom: 15px; color: #90e0ef;"></i>
-              <p>No alarms set.</p>
-              <p class="translation">(Awan ti alarma a na-set.)</p>
-              <p style="margin-top: 15px; font-size: 0.9rem; color: #666;">
-                Set your first alarm using the form above.
-                <span class="translation">(I-set ti umuna nga alarma babaen ti form iti ngato.)</span>
-              </p>
-            </div>`;
-          return;
-        }
-        
-        localAlarms.forEach(alarm => {
-          const div = document.createElement('div');
-          div.className = 'alarm-item';
-          
-          div.innerHTML = `
-            <div class="alarm-details">
-              <div class="alarm-time">${formatTime(alarm.alarmTime)}</div>
-              <div class="alarm-medicine-info">
-                <strong>${alarm.medicineName}</strong>
-                <span class="translation">(${alarm.medicineName})</span>
-              </div>
-              <div class="alarm-frequency">
-                Frequency: ${formatFrequency(alarm.frequency)}
-                <span class="translation">(${formatFrequencyTranslation(alarm.frequency)})</span>
-              </div>
-            </div>
-            <button class="deleteAlarmBtn" data-id="${alarm.id}" title="Delete alarm">
-              <i class="fas fa-trash-alt"></i>
-              <span class="translation">(Ikkaten)</span>
-            </button>
-          `;
-          alarmList.appendChild(div);
-        });
-        
-        // Delete listeners
-        alarmList.querySelectorAll('.deleteAlarmBtn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-id');
-            // Clear any scheduled timeout
-            const alarmToDelete = localAlarms.find(a => a.id == id);
-            if (alarmToDelete && alarmToDelete.timeoutId) {
-              clearTimeout(alarmToDelete.timeoutId);
-            }
-            
-            localAlarms = localAlarms.filter(a => a.id != id);
-            alarms = localAlarms;
-            localStorage.setItem('mediCareAlarms', JSON.stringify(alarms));
-            renderAlarms();
-          });
-        });
-      }
-      
-      function formatTime(time) {
-        const [hours, minutes] = time.split(':');
-        const hour = parseInt(hours);
-        const ampm = hour >= 12 ? 'PM' : 'AM';
-        const formattedHour = hour % 12 || 12;
-        return `${formattedHour}:${minutes} ${ampm}`;
-      }
-      
-      function formatFrequency(frequency) {
-        const frequencyMap = {
-          'daily': 'Daily',
-          'weekly': 'Weekly',
-          'custom': 'Custom'
-        };
-        return frequencyMap[frequency] || frequency;
-      }
-      
-      function formatFrequencyTranslation(frequency) {
-        const translationMap = {
-          'daily': 'Inaldaw-aldaw',
-          'weekly': 'Linawas',
-          'custom': 'Naisina a Oras'
-        };
-        return translationMap[frequency] || frequency;
-      }
-      
-      // Add alarm button event listener
-      addAlarmBtn.addEventListener('click', () => {
-        const medicineNameInput = document.getElementById('medicineName');
-        const alarmTimeInput = document.getElementById('alarmTime');
-        const frequencySelect = document.getElementById('frequency');
-        
-        const medicineName = medicineNameInput.value.trim();
-        const alarmTime = alarmTimeInput.value;
-        const frequency = frequencySelect.value;
-        
-        if (!medicineName || !alarmTime) {
-          showNotification('Please fill in all fields.', '(Punan dagiti fields.)', 'warning');
-          return;
-        }
-        
-        const alarm = {
-          id: Date.now(),
-          medicineName,
-          alarmTime,
-          frequency,
-          active: true,
-          timeoutId: null
-        };
-        
-        localAlarms.push(alarm);
-        alarms = localAlarms;
-        localStorage.setItem('mediCareAlarms', JSON.stringify(alarms));
-        renderAlarms();
-        
-        // Schedule the alarm
-        alarm.timeoutId = scheduleAlarm(alarm);
-        
-        // Clear form
-        medicineNameInput.value = '';
-        alarmTimeInput.value = '';
-        frequencySelect.value = 'daily';
-        
-        // Show success message
-        showNotification(`Alarm set for ${formatTime(alarmTime)}`, `(Na-set ti alarma para iti ${formatTime(alarmTime)})`, 'success');
-      });
-      
-      renderAlarms();
-    }
-    
-    // ===========================
-    // ALARM SCHEDULING & TRIGGERING
-    // ===========================
-    function scheduleAlarm(alarm) {
-      const now = new Date();
-      const [hours, minutes] = alarm.alarmTime.split(':');
-      let alarmTime = new Date();
-      alarmTime.setHours(parseInt(hours), parseInt(minutes), 0, 0);
-      
-      // If alarm time is in the past, schedule for tomorrow
-      if (alarmTime <= now) {
-        alarmTime.setDate(alarmTime.getDate() + 1);
-      }
-      
-      const timeUntilAlarm = alarmTime.getTime() - now.getTime();
-      
-      // Schedule the alarm
-      const timeoutId = setTimeout(() => {
-        triggerAlarm(alarm);
-        
-        // Reschedule if daily
-        if (alarm.frequency === 'daily') {
-          const updatedAlarm = { ...alarm, active: true };
-          scheduleAlarm(updatedAlarm);
-        }
-      }, timeUntilAlarm);
-      
-      return timeoutId;
-    }
-    
-    function triggerAlarm(alarm) {
-      currentAlarmActive = true;
-      
-      // Play sound
-      playAlarmSound();
-      
-      // Show modal
-      showAlarmModal(alarm);
-      
-      // Browser notification
-      if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification('BasMedCa - Medicine Time', {
-          body: `Time to take ${alarm.medicineName}`,
-          icon: 'logo.png',
-          requireInteraction: true,
-          tag: 'medicine-reminder'
-        });
-      }
-      
-      // Vibrate if supported
-      if (navigator.vibrate && platform.isMobile) {
-        navigator.vibrate([200, 100, 200, 100, 200]);
-      }
-    }
-    
-    function playAlarmSound() {
-      stopAlarmSound(); // Stop any existing sound
-      
-      // Check platform capabilities
-      if (!window.AudioContext && !window.webkitAudioContext) {
-        console.log('AudioContext not supported, using simpler sound');
-        playSimpleBeep();
-        return;
-      }
-      
-      try {
-        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        currentAlarmAudioContext = audioContext;
-        
-        const playBeep = () => {
-          const oscillator = audioContext.createOscillator();
-          const gainNode = audioContext.createGain();
-          
-          oscillator.connect(gainNode);
-          gainNode.connect(audioContext.destination);
-          
-          // Pleasant frequency (660Hz = E5)
-          oscillator.frequency.setValueAtTime(660, audioContext.currentTime);
-          oscillator.type = 'sine';
-          
-          // Volume envelope
-          gainNode.gain.setValueAtTime(0, audioContext.currentTime);
-          gainNode.gain.linearRampToValueAtTime(0.3, audioContext.currentTime + 0.1);
-          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
-          
-          oscillator.start(audioContext.currentTime);
-          oscillator.stop(audioContext.currentTime + 0.5);
-        };
-        
-        // Play immediately
-        playBeep();
-        
-        // Set interval for repeating (every 2 seconds - faster but not annoying)
-        currentAlarmSoundInterval = setInterval(playBeep, 2000);
-        
-        // Auto-stop after 2 minutes
-        setTimeout(() => {
-          if (currentAlarmActive) {
-            stopAlarmSound();
-          }
-        }, 120000);
-        
-      } catch (error) {
-        console.log('Audio error, using fallback:', error);
-        playSimpleBeep();
-      }
-    }
-    
-    function playSimpleBeep() {
-      // Simple beep using HTML5 Audio fallback
-      try {
-        const audio = new Audio();
-        // Create a simple beep sound
-        const beepSound = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEAQB8AAEAfAAABAAgAZGF0YQ...';
-        audio.src = beepSound;
-        audio.play();
-        
-        currentAlarmSoundInterval = setInterval(() => {
-          if (currentAlarmActive) {
-            audio.currentTime = 0;
-            audio.play();
-          }
-        }, 2000);
-        
-      } catch (e) {
-        console.log('⏰ MEDICINE TIME! Please take your medication.');
-      }
-    }
-    
-    function stopAlarmSound() {
-      if (currentAlarmSoundInterval) {
-        clearInterval(currentAlarmSoundInterval);
-        currentAlarmSoundInterval = null;
-      }
-      if (currentAlarmAudioContext) {
-        try {
-          currentAlarmAudioContext.close();
-        } catch (e) {
-          // Ignore
-        }
-        currentAlarmAudioContext = null;
-      }
-      currentAlarmActive = false;
-    }
-    
-    function showAlarmModal(alarm) {
-      // Remove existing modal
-      const existingModal = document.getElementById('alarmModal');
-      if (existingModal) existingModal.remove();
-      
-      const now = new Date();
-      const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      
-      const modal = document.createElement('div');
-      modal.id = 'alarmModal';
-      modal.className = 'alarm-active-notification';
-      
-      modal.innerHTML = `
-        <div class="alarm-modal">
-          <div class="alarm-icon">
-            <i class="fas fa-bell"></i>
-          </div>
-          <h2 style="color: #0077b6; margin-bottom: 10px;">Medicine Reminder</h2>
-          <p class="translation" style="margin-bottom: 20px;">(Pagpalagip ti Agas)</p>
-          
-          <div style="
-            background: #f0f8ff;
-            padding: 20px;
-            border-radius: 15px;
-            margin: 20px 0;
-            border: 2px solid #90e0ef;
-          ">
-            <div style="font-size: 1.3rem; margin-bottom: 10px;">
-              <i class="fas fa-pills"></i> <strong>${alarm.medicineName}</strong>
-              <div class="translation" style="font-size: 0.9rem;">${alarm.medicineName}</div>
-            </div>
-            <div class="alarm-time-display">${timeString}</div>
-            <p style="margin-top: 10px; color: #666;">Time to take your medicine</p>
-            <p class="translation" style="font-size: 0.9rem;">(Oras nga agtumar ti agas)</p>
-          </div>
-          
-          <div class="alarm-controls">
-            <button class="alarm-dismiss" id="dismissAlarm">
-              <i class="fas fa-check-circle"></i> I've Taken It
-              <span class="translation" style="font-size: 0.8rem;">(Natumar nak)</span>
-            </button>
-            <button class="alarm-snooze" id="snoozeAlarm">
-              <i class="fas fa-clock"></i> Snooze 5 min
-              <span class="translation" style="font-size: 0.8rem;">(Snooze 5 min)</span>
-            </button>
-          </div>
-        </div>
-      `;
-      
-      document.body.appendChild(modal);
-      
-      // Add event listeners
-      document.getElementById('dismissAlarm').addEventListener('click', () => {
-        stopAlarmSound();
-        modal.remove();
-        showNotification('Medicine recorded ✓', '(Na-rekord ti panagtumar)', 'success');
-      });
-      
-      document.getElementById('snoozeAlarm').addEventListener('click', () => {
-        stopAlarmSound();
-        modal.remove();
-        showNotification('Will remind in 5 minutes ✓', '(Agpalagip manen iti 5 minutos)', 'info');
-        
-        // Schedule new alarm in 5 minutes
-        setTimeout(() => {
-          triggerAlarm(alarm);
-        }, 5 * 60 * 1000);
-      });
-      
-      // Auto-dismiss after 2 minutes
-      setTimeout(() => {
-        if (modal.parentElement) {
-          stopAlarmSound();
-          modal.remove();
-        }
-      }, 120000);
-    }
-    
-    // ===========================
-    // MEDICINE DICTIONARY
-    // ===========================
-    function initDictionary() {
-      const medicines = [
-        {
-          category: 'Pain Relievers',
-          categoryTranslation: '(Pampababa ti Sakit)',
-          items: [
-            { name: 'Ibuprofen', description: 'Helps with pain, fever, and swelling. Good for headaches and muscle aches.', descriptionTranslation: '(Makatulong iti sakit, gurigor, ken panagngelngel. Maayo para iti sakit ti bungo ken sakit ti muscle.)' },
-            { name: 'Acetaminophen', description: 'Reduces pain and fever. Common for colds, flu, and general aches.', descriptionTranslation: '(Pabassiten ti sakit ken gurigor. Kadawyan para iti sipon, trangkaso, ken sabsabali a sakit.)' },
-            { name: 'Aspirin', description: 'Used for pain, fever, and swelling. Can also help prevent blood clots (ask a doctor).', descriptionTranslation: '(Usaren para iti sakit, gurigor, ken panagngelngel. Makatulong met a manglapped iti panagbekkel ti dara (agsaludsod iti doktor).)' },
-            { name: 'Alaxan', description: 'Relieves body pain and inflammation from its source. Take as directed.', descriptionTranslation: '(Makatulong a mangpalpak ti sakit ti bagi ken inflammation. Agtumar kas imbilin.)' },
-            { name: 'Bioflu', description: 'Helps relieve fever, cough, runny nose, and body pain.', descriptionTranslation: '(Tumulong nga mangbabaw ti gurigor, uyek, sipon, ken sakit ti bagbagi.)' }
-          ]
-        },
-        {
-          category: 'Blood Pressure Medications',
-          categoryTranslation: '(Agas para iti Alta Presyon)',
-          items: [
-            { name: 'Lisinopril', description: 'Helps relax blood vessels to lower high blood pressure. Take as directed by your doctor.', descriptionTranslation: '(Makatulong a mangpalukneng kadagiti dara ti urat tapno pabassiten ti alta presyon. Agtumar kas imbilin ti doktor.)' },
-            { name: 'Amlodipine', description: 'Works by relaxing blood vessels, making it easier for your heart to pump blood. Used for high blood pressure and chest pain.', descriptionTranslation: '(Agtrabaho babaen ti panangpalukneng kadagiti urat ti dara, a mangpalaka iti panagbomba ti puso iti dara. Usaren para iti alta presyon ken sakit ti barukong.)' },
-            { name: 'Losartan', description: 'Helps relax blood vessels to lower high blood pressure. Important to take regularly.', descriptionTranslation: '(Makatulong a mangpalukneng kadagiti urat ti dara tapno pabassiten ti alta presyon. Importante a regular nga agtumar.)' },
-            { name: 'Calcibloc', description: 'Helps to lower blood pressure and treat heart problems. Consult a doctor for detailed usage.', descriptionTranslation: '(Makatulong a pabassiten ti presyon ti dara ken mangagas kadagiti problema ti puso. Agsaludsod iti doktor para iti naimbag a panagusar.)' }
-          ]
-        },
-        {
-          category: 'Diabetes Medications',
-          categoryTranslation: '(Agas para iti Diabetes)',
-          items: [
-            { name: 'Metformin', description: 'Helps your body use insulin better and lowers sugar made by your liver. For type 2 diabetes.', descriptionTranslation: '(Makatulong iti bagim a nasaysayaat nga usaren ti insulin ken pabassiten ti asukar nga aramiden ti ataymo. Para iti type 2 diabetes.)' },
-            { name: 'Insulin', description: 'A hormone that helps sugar get into your cells for energy. Used for both type 1 and some type 2 diabetes.', descriptionTranslation: '(Maysa a hormone a makatulong iti asukar a sumrek kadagiti selulam para iti enerhiya. Usaren para iti type 1 ken dadduma a type 2 diabetes.)' },
-            { name: 'Gliclazide', description: 'Helps control blood sugar levels for people with type 2 diabetes. Do not skip meals while taking it. Consult a doctor for detailed usage.', descriptionTranslation: '(Makatulong a mangkontrol ti blood sugar levels para kadagiti tao nga adda type 2 diabetes. Saan a laktawan ti makan agraman no agtumar. Agsaludsod iti doktor para iti naimbag a panagusar.)' }
-          ]
-        }
-      ];
-      
-      const medicineList = document.getElementById('medicineList');
-      const medicineSearch = document.getElementById('medicineSearch');
-      
-      function renderMedicines(filter = '') {
-        medicineList.innerHTML = '';
-        const lowerFilter = filter.toLowerCase();
-        
-        if (!filter) {
-          // Show categories when no filter
-          medicines.forEach(category => {
-            const catDiv = document.createElement('div');
-            catDiv.className = 'medicine-category';
-            
-            const header = document.createElement('div');
-            header.className = 'category-header';
-            header.innerHTML = `
-              <span>${category.category} <span class="translation">${category.categoryTranslation}</span></span>
-              <span><i class="fas fa-chevron-down"></i></span>
-            `;
-            
-            const content = document.createElement('div');
-            content.className = 'category-content';
-            
-            category.items.forEach(item => {
-              const medDiv = document.createElement('div');
-              medDiv.className = 'medicine-item';
-              
-              medDiv.innerHTML = `
-                <h4>${item.name}</h4>
-                <p class="step-text">${item.description}</p>
-                <p class="step-translation">${item.descriptionTranslation}</p>
-              `;
-              
-              content.appendChild(medDiv);
-            });
-            
-            catDiv.appendChild(header);
-            catDiv.appendChild(content);
-            medicineList.appendChild(catDiv);
-            
-            // Toggle functionality
-            header.addEventListener('click', () => {
-              content.style.display = content.style.display === 'none' ? 'block' : 'none';
-              header.querySelector('.fa-chevron-down').style.transform = 
-                content.style.display === 'none' ? 'rotate(0deg)' : 'rotate(180deg)';
-            });
-          });
-          return;
-        }
-        
-        // Filtered view
-        let foundAny = false;
-        medicines.forEach(category => {
-          const filteredItems = category.items.filter(item => {
-            const lowerName = item.name.toLowerCase();
-            const lowerDesc = item.description.toLowerCase();
-            const lowerDescTrans = item.descriptionTranslation.toLowerCase();
-            
-            return lowerName.includes(lowerFilter) ||
-                   lowerDesc.includes(lowerFilter) ||
-                   lowerDescTrans.includes(lowerFilter);
-          });
-          
-          if (filteredItems.length > 0) {
-            foundAny = true;
-            const catDiv = document.createElement('div');
-            catDiv.className = 'medicine-category';
-            
-            const header = document.createElement('div');
-            header.className = 'category-header';
-            header.innerHTML = `
-              <span>${category.category} <span class="translation">${category.categoryTranslation}</span></span>
-              <span><i class="fas fa-chevron-down"></i></span>
-            `;
-            
-            const content = document.createElement('div');
-            content.className = 'category-content';
-            content.style.display = 'block'; // Always show in search results
-            
-            filteredItems.forEach(item => {
-              const medDiv = document.createElement('div');
-              medDiv.className = 'medicine-item';
-              
-              medDiv.innerHTML = `
-                <h4>${item.name}</h4>
-                <p class="step-text">${item.description}</p>
-                <p class="step-translation">${item.descriptionTranslation}</p>
-              `;
-              
-              content.appendChild(medDiv);
-            });
-            
-            catDiv.appendChild(header);
-            catDiv.appendChild(content);
-            medicineList.appendChild(catDiv);
-            
-            header.querySelector('.fa-chevron-down').style.transform = 'rotate(180deg)';
-          }
-        });
-        
-        if (!foundAny) {
-          medicineList.innerHTML = '<div class="text-center" style="padding: 40px; color: #666;"><i class="fas fa-search" style="font-size: 2rem; margin-bottom: 15px;"></i><p>No medicines found. Try a different search.</p><p class="translation">(Awan ti nabirukan nga agas. Padasen ti sabali a panagbiruk.)</p></div>';
-        }
-      }
-      
-      medicineSearch.addEventListener('input', () => {
-        renderMedicines(medicineSearch.value);
-      });
-      
-      renderMedicines();
-    }
-    
-    // ===========================
-    // EMERGENCY GUIDE
-    // ===========================
-    function initEmergency() {
-      const emergencies = [
-        {
-          title: 'Dizziness or Lightheadedness',
-          titleTranslation: '(Panagulaw)',
-          keywords: ['Dizziness', 'Maulaw', 'Lightheadedness', 'Agkakapsut'],
-          steps: [
-            { text: 'Sit still or lie down right away.', translation: '(Agtugaw wenno agidda a sigud.)' },
-            { text: 'Drink water or juice slowly.', translation: '(Innayaden nga uminom ti danum wenno juice.)' },
-            { text: 'Take deep, steady breaths.', translation: '(Aganges ti nauneg ken nainnayad.)' },
-            { text: 'Rest until you feel stable before standing again.', translation: '(Aginana aginggana mayat ti rikna sakbay a tumakder manen.)' }
-          ]
-        },
-        {
-          title: 'Fever or Flu',
-          titleTranslation: '(Gurigor)',
-          keywords: ['Trangkaso', 'Gurigor', 'Fever', 'Flu'],
-          steps: [
-            { text: 'Take temperature and note it down.', translation: '(Alaen ti temparatura ti bagi ken tandaanan.)' },
-            { text: 'Drink or eat plenty of fluid like water or soup.', translation: '(Mangan wenno umigop ti addu a danum wennu digo.)' },
-            { text: 'Take paracetamol if fever is high.', translation: '(Agtumar ti paracetamol nu nangato ti gurigor.)' },
-            { text: 'Rest in a cool, quiet room and monitor your condition.', translation: '(Aginana ayanti nalamiis ken naulimek a lugar ken bantayan ti rikriknaem.)' }
-          ]
-        }
-      ];
-      
-      const emergencyList = document.getElementById('emergencyList');
-      const emergencySearch = document.getElementById('emergencySearch');
-      
-      function renderEmergencies(filter = '') {
-        emergencyList.innerHTML = '';
-        const lowerFilter = filter.toLowerCase();
-        
-        if (!filter) {
-          // Show all when no filter
-          emergencies.forEach(emergency => {
-            const card = createEmergencyCard(emergency);
-            emergencyList.appendChild(card);
-          });
-          return;
-        }
-        
-        // Filtered view
-        const filtered = emergencies.filter(emergency => {
-          const matchesTitle = emergency.title.toLowerCase().includes(lowerFilter) ||
-                              emergency.titleTranslation.toLowerCase().includes(lowerFilter);
-          const matchesKeywords = emergency.keywords.some(k => k.toLowerCase().includes(lowerFilter));
-          return matchesTitle || matchesKeywords;
-        });
-        
-        if (filtered.length === 0) {
-          emergencyList.innerHTML = '<div class="text-center" style="padding: 40px; color: #666;"><i class="fas fa-search" style="font-size: 2rem; margin-bottom: 15px;"></i><p>No emergencies found. Try a different search.</p><p class="translation">(Awan ti nabirukan nga emerhensya. Padasen ti sabali a panagbiruk.)</p></div>';
-        } else {
-          filtered.forEach(emergency => {
-            const card = createEmergencyCard(emergency);
-            emergencyList.appendChild(card);
-          });
-        }
-      }
-      
-      function createEmergencyCard(emergency) {
-        const card = document.createElement('div');
-        card.className = 'emergency-card';
-        
-        const title = document.createElement('h3');
-        title.innerHTML = `
-          ${emergency.title} <span class="translation">${emergency.titleTranslation}</span>
-          <span><i class="fas fa-chevron-down"></i></span>
-        `;
-        
-        const stepsDiv = document.createElement('div');
-        stepsDiv.className = 'emergency-steps';
-        stepsDiv.style.display = 'none';
-        
-        const ol = document.createElement('ol');
-        emergency.steps.forEach((step, index) => {
-          const li = document.createElement('li');
-          li.innerHTML = `
-            <span class="step-text">${step.text}</span>
-            <span class="step-translation">${step.translation}</span>
-          `;
-          ol.appendChild(li);
-        });
-        
-        stepsDiv.appendChild(ol);
-        card.appendChild(title);
-        card.appendChild(stepsDiv);
-        
-        // Toggle functionality
-        title.addEventListener('click', () => {
-          stepsDiv.style.display = stepsDiv.style.display === 'none' ? 'block' : 'none';
-          title.querySelector('.fa-chevron-down').style.transform = 
-            stepsDiv.style.display === 'none' ? 'rotate(0deg)' : 'rotate(180deg)';
-        });
-        
-        return card;
-      }
-      
-      emergencySearch.addEventListener('input', () => {
-        renderEmergencies(emergencySearch.value);
-      });
-      
-      renderEmergencies();
-    }
-    
-    // ===========================
-    // EMERGENCY HOTLINES
-    // ===========================
-    function renderEmergencyContacts() {
-      const hotlines = [
-        { name: 'FNLGHTC', number: '0966-612-2623' },
-        { name: 'FNLGHTC No. 2', number: '0919-328-1763' },
-        { name: 'MHO', number: '0905-799-2922' },
-        { name: 'MPS (Police)', number: '0998-598-7730' }
-      ];
-      
-      const hotlinesContentDiv = document.getElementById('hotlinesContent');
-      const emergencyHotlinesToggle = document.getElementById('emergencyHotlinesToggle');
-      
-      if (!hotlinesContentDiv || !emergencyHotlinesToggle) return;
-      
-      hotlinesContentDiv.innerHTML = '';
-      
-      hotlines.forEach(contact => {
-        const contactDiv = document.createElement('div');
-        contactDiv.className = 'contact-item';
-        
-        contactDiv.innerHTML = `
-          <strong>${contact.name}</strong>
-          <a href="tel:${contact.number}">${contact.number}</a>
-          <div class="contact-translation">(Tawagan ti ${contact.name})</div>
-        `;
-        
-        hotlinesContentDiv.appendChild(contactDiv);
-      });
-      
-      let isOpen = false;
-      
-      emergencyHotlinesToggle.addEventListener('click', function(e) {
-        e.preventDefault();
-        
-        if (!isOpen) {
-          hotlinesContentDiv.classList.add('open');
-          this.setAttribute('aria-expanded', 'true');
-          this.querySelector('.fa-chevron-down').style.transform = 'rotate(180deg)';
-          isOpen = true;
-        } else {
-          hotlinesContentDiv.classList.remove('open');
-          this.setAttribute('aria-expanded', 'false');
-          this.querySelector('.fa-chevron-down').style.transform = 'rotate(0deg)';
-          isOpen = false;
-        }
-      });
-      
-      hotlinesContentDiv.classList.remove('open');
-      emergencyHotlinesToggle.setAttribute('aria-expanded', 'false');
-    }
-    
-    // ===========================
-    // PWA INSTALLATION SYSTEM
+    // PWA INSTALLATION SYSTEM - FIXED
     // ===========================
     function initPWA() {
       // Register Service Worker
@@ -2391,6 +1809,7 @@ function contactBasMedCa() {
         console.log('App was installed');
         document.getElementById('installPWAButton').style.display = 'none';
         document.body.classList.add('pwa-installed');
+        localStorage.setItem('pwa_installed', 'true'); // Set manual flag
         showNotification('BasMedCa installed successfully!', '(Na-install ti BasMedCa!)', 'success');
       });
       
@@ -2423,16 +1842,22 @@ function contactBasMedCa() {
       });
     }
     
-    function isAppInstalled() {
-      return window.matchMedia('(display-mode: standalone)').matches || 
-             window.navigator.standalone === true;
-    }
-    
     function checkInstallStatus() {
-      if (isAppInstalled()) {
-        showNotification('BasMedCa is already installed!', '(Na-installen ti BasMedCa!)', 'success');
+      const isInstalled = isAppInstalled();
+      
+      if (isInstalled) {
+        showNotification('✅ BasMedCa is already installed!', '(✅ Na-installen ti BasMedCa!)', 'success');
+        
+        // Extra info for debugging
+        console.log('Install check: TRUE');
+        console.log('Display mode:', window.matchMedia('(display-mode: standalone)').matches);
+        console.log('Standalone:', window.navigator.standalone);
+        console.log('Platform:', platform);
+        
       } else {
-        showNotification('Not installed yet. Use the Install button below.', '(Saan pay na-install. Usaren ti Install button dita baba.)', 'info');
+        showNotification('BasMedCa is not installed as a PWA. Use the Install button below.', 
+                        '(Saan pay na-install ti BasMedCa a kas PWA. Usaren ti Install button dita baba.)', 
+                        'info');
         
         // Show install button if available
         const installButton = document.getElementById('installPWAButton');
@@ -2440,6 +1865,12 @@ function contactBasMedCa() {
           installButton.style.display = 'flex';
           installButton.scrollIntoView({ behavior: 'smooth' });
         }
+        
+        // Extra info for debugging
+        console.log('Install check: FALSE');
+        console.log('Display mode:', window.matchMedia('(display-mode: standalone)').matches);
+        console.log('Standalone:', window.navigator.standalone);
+        console.log('Platform:', platform);
       }
     }
     
@@ -2500,6 +1931,59 @@ function contactBasMedCa() {
       }, 3000);
     }
     
+    // ===========================
+    // EMERGENCY HOTLINES
+    // ===========================
+    function renderEmergencyContacts() {
+      const hotlines = [
+        { name: 'FNLGHTC', number: '0966-612-2623' },
+        { name: 'FNLGHTC No. 2', number: '0919-328-1763' },
+        { name: 'MHO', number: '0905-799-2922' },
+        { name: 'MPS (Police)', number: '0998-598-7730' }
+      ];
+      
+      const hotlinesContentDiv = document.getElementById('hotlinesContent');
+      const emergencyHotlinesToggle = document.getElementById('emergencyHotlinesToggle');
+      
+      if (!hotlinesContentDiv || !emergencyHotlinesToggle) return;
+      
+      hotlinesContentDiv.innerHTML = '';
+      
+      hotlines.forEach(contact => {
+        const contactDiv = document.createElement('div');
+        contactDiv.className = 'contact-item';
+        
+        contactDiv.innerHTML = `
+          <strong>${contact.name}</strong>
+          <a href="tel:${contact.number}">${contact.number}</a>
+          <div class="contact-translation">(Tawagan ti ${contact.name})</div>
+        `;
+        
+        hotlinesContentDiv.appendChild(contactDiv);
+      });
+      
+      let isOpen = false;
+      
+      emergencyHotlinesToggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        if (!isOpen) {
+          hotlinesContentDiv.classList.add('open');
+          this.setAttribute('aria-expanded', 'true');
+          this.querySelector('.fa-chevron-down').style.transform = 'rotate(180deg)';
+          isOpen = true;
+        } else {
+          hotlinesContentDiv.classList.remove('open');
+          this.setAttribute('aria-expanded', 'false');
+          this.querySelector('.fa-chevron-down').style.transform = 'rotate(0deg)';
+          isOpen = false;
+        }
+      });
+      
+      hotlinesContentDiv.classList.remove('open');
+      emergencyHotlinesToggle.setAttribute('aria-expanded', 'false');
+    }
+    
     // Request notification permission on load
     if ('Notification' in window && Notification.permission === 'default') {
       setTimeout(() => {
@@ -2509,4 +1993,3 @@ function contactBasMedCa() {
   </script>
 </body>
 </html>
-
